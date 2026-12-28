@@ -1,0 +1,112 @@
+namespace bwaldump
+
+// access/heapam_xlog.h and heapdesc.c. Keep INIT and HOT visible.
+priv fn heap_op(info: u8) -> str {
+    match info & 0xF0 {
+        0x00 => "INSERT",
+        0x80 => "INSERT+INIT",
+        0x10 => "DELETE",
+        0x20 => "UPDATE",
+        0xA0 => "UPDATE+INIT",
+        0x40 => "HOT_UPDATE",
+        0xC0 => "HOT_UPDATE+INIT",
+        _ => "",
+    }
+}
+
+priv struct HeapBlocks {
+    relation: str = "",
+    block: u32 = 0,
+    old: Option<u32> = .None,
+}
+
+// SizeOfXLogRecordBlockImageHeader excludes C trailing padding. A compressed
+// image with a hole stores its hole length in a separate two-byte header.
+priv fn image_size(mut src: std.bytes.Reader, at: u64) -> u64 fails { Error } {
+    if src.remaining() < 5 { fail Error { at, message: "truncated heap image header" } }
+    let size = (src.u16_le() ?? 0).to_u64()
+    let offset = (src.u16_le() ?? 0).to_u64()
+    let flags = src.u8() ?? 0
+    let codec = flags & 0x1C
+    let hole = (flags & 1) != 0
+    if size == 0 || size > PAGE || flags > 31 || (codec != 0 && codec != 4 && codec != 8 && codec != 16) {
+        fail Error { at, message: "invalid heap image length or flags" }
+    }
+    let gap = PAGE - size
+    if codec != 0 {
+        if size == PAGE { fail Error { at, message: "invalid compressed heap image size" } }
+        gap = 0
+        if hole {
+            let .Some(n) = src.u16_le() else { fail Error { at, message: "truncated compressed image hole length" } }
+            gap = n.to_u64()
+        }
+    }
+    if hole != (offset != 0) || hole != (gap != 0) || offset + gap > PAGE {
+        fail Error { at, message: "invalid heap image hole" }
+    }
+    size
+}
+
+// Walk unaligned fragment headers as in DecodeXLogRecord. Payload bytes
+// accumulate at the end of the record, not after each block reference.
+priv fn heap_blocks(body: [u8], info: u8, at: u64) -> HeapBlocks fails { Error } {
+    let src = std.bytes.Reader.new(body)
+    let result = HeapBlocks {}
+    let payload: u64 = 0
+    let main_size: u64 = 0
+    let next: u8 = 0
+    let op = info & 0x70
+    let update = op == 0x20 || op == 0x40
+    while src.remaining() > payload {
+        let id = src.u8() ?? 255
+        if id == 255 || id == 254 {
+            if id == 255 {
+                let .Some(n) = src.u8() else { fail Error { at, message: "missing heap main data length" } }
+                main_size = n.to_u64()
+            } else {
+                let .Some(n) = src.u32_le() else { fail Error { at, message: "truncated heap main data length" } }
+                main_size = n.to_u64()
+            }
+            payload += main_size
+            break
+        }
+        if id == 253 || id == 252 {
+            let n: u64 = if id == 253 { 2 } else { 4 }
+            if src.skip(n).is_none() { fail Error { at, message: "truncated heap transaction metadata" } }
+            continue
+        }
+        if id < next || id > 3 || (!update && id > 1) || (next == 0 && id != 0) {
+            fail Error { at, message: "unexpected heap block reference #$id" }
+        }
+        next = id + 1
+        if src.remaining() < 3 { fail Error { at, message: "truncated heap block header" } }
+        let flags = src.u8() ?? 0
+        let data = src.u16_le() ?? 0
+        if ((flags & 0x20) != 0) != (data != 0) { fail Error { at, message: "invalid heap block data length" } }
+        payload += data.to_u64()
+        if (flags & 0x10) != 0 { payload += image_size(mut src, at)? }
+        if (flags & 0x80) == 0 {
+            if src.remaining() < 12 { fail Error { at, message: "truncated heap relation locator" } }
+            let space = src.u32_le() ?? 0
+            let db = src.u32_le() ?? 0
+            let file = src.u32_le() ?? 0
+            let rel = "$space/$db/$file"
+            if id != 0 && rel != result.relation { fail Error { at, message: "heap relation changed within record" } }
+            result.relation = rel
+        } else if id == 0 {
+            fail Error { at, message: "heap SAME_REL without previous relation" }
+        }
+        let .Some(block) = src.u32_le() else { fail Error { at, message: "truncated heap block number" } }
+        let heap_page = id == 0 || (update && id == 1)
+        let expected: u8 = if heap_page { 0 } else { 2 }
+        if (flags & 15) != expected || block == 0xFFFFFFFF { fail Error { at, message: "invalid fork or block for heap reference #$id" } }
+        if id == 0 { result.block = block }
+        if id == 1 && update { result.old = .Some(block) }
+    }
+    // SizeOfHeapUpdate, SizeOfHeapDelete, SizeOfHeapInsert.
+    let minimum: u64 = if update { 14 } else if op == 0x10 { 8 } else { 3 }
+    if next == 0 || main_size < minimum || src.remaining() != payload {
+        fail Error { at, message: "missing heap block or invalid heap payload length" }
+    }
+    result
+}

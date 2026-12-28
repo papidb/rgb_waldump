@@ -1,0 +1,11 @@
+aad62755f6cc62e95f98473e78d391b8cf26d0ca24d89d6e9a70ed17955d87e5  ./bwaldump
+433310492d2f8a9487ace26190fcafd5a2ad936b708ec4499dd519f370c7f085  ./rust/target/release/rwaldump
+a19e683a4f2c93589f21485f7d62fca06c0d799cff3f02bccad4533648cb7e71  ./.deps/tuned/blood-native
+cc5f08581d024bed7ea477156ea620f233c454ee993da1fa2f6ff2e7f9d828a8  ./.deps/tuned/blood-pgo
+3bcd560e98a3cc1df26abdfc11fd64324d7ed1792b0f21b12a608763bc19968c  ./.deps/tuned/rust-pgo
+1ccebd765e85b071a30354a992a01e2223eff6009e145f9357f68ebfcfd1f788  ./.deps/tuned/pg-native
+7cb36a74b49a8e0ec1092ba932450a2f5d6a5fa43979f86e8087030d4a466167  ./.deps/tuned/pg-pgo
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0

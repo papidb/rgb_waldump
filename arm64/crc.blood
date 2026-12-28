@@ -1,0 +1,33 @@
+namespace bwaldump
+
+// LLVM IntrinsicsAArch64.td: the byte and halfword operands are zero-extended
+// to i32. The x variant consumes eight bytes, least significant byte first.
+priv extern service ArmCrc {
+    fn x(c: u32, v: u64) -> u32 = "llvm.aarch64.crc32cx"
+    fn w(c: u32, v: u32) -> u32 = "llvm.aarch64.crc32cw"
+    fn h(c: u32, v: u32) -> u32 = "llvm.aarch64.crc32ch"
+    fn b(c: u32, v: u32) -> u32 = "llvm.aarch64.crc32cb"
+}
+
+priv fn record_crc(raw: [u8]) -> u32 needs { ArmCrc } {
+        // decode checks the 24-byte minimum before calling this function.
+        let c: u32 = 0xffffffff
+        let i: u64 = HEADER
+        while raw.len() - i >= 8 {
+            c = ArmCrc.x(c, std.bytes.load_u64_le(raw, i))
+            i += 8
+        }
+        if raw.len() - i >= 4 {
+            c = ArmCrc.w(c, std.bytes.load_u32_le(raw, i))
+            i += 4
+        }
+        if raw.len() - i >= 2 {
+            c = ArmCrc.h(c, std.bytes.load_u16_le(raw, i).to_u32())
+            i += 2
+        }
+        if i < raw.len() { c = ArmCrc.b(c, raw[i].to_u32()) }
+        // PostgreSQL folds the first 20 header bytes in last, skipping xl_crc.
+        c = ArmCrc.x(c, std.bytes.load_u64_le(raw, 0))
+        c = ArmCrc.x(c, std.bytes.load_u64_le(raw, 8))
+        ArmCrc.w(c, std.bytes.load_u32_le(raw, 16)) ^ 0xffffffff
+}

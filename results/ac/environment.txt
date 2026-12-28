@@ -1,0 +1,59 @@
+Mon Dec 28 04:13:33 UTC 2026
+ProductName:		macOS
+ProductVersion:		26.5.1
+BuildVersion:		25F80
+machdep.cpu.brand_string: Apple M5
+hw.memsize: 25769803776
+hw.ncpu: 10
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23068771)	59%; charging; (no estimate) present: true
+ lowpowermode         0
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Applications/Xcode-26.6.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+blood 0.0.25 (store vintage #e480e909)
+blood build --release --opt 3 --symbols -o bwaldump
+PostgreSQL REL_18_6 git archive 724edf9bde9d356724ad384a2e196edc3c9f80f7
+CC=clang CFLAGS='-O3 -mcpu=native -flto=full -DNDEBUG' ./configure --without-icu --without-readline --without-zlib
+Training on ./fixtures/run.QslzOr (separate disposable cluster)
+PGO: -fprofile-instr-generate then -fprofile-instr-use
+CPPFLAGS = -isysroot $(PG_SYSROOT)  
+CC = clang
+CFLAGS = -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Werror=unguarded-availability-new -Wendif-labels -Wmissing-format-attribute -Wcast-function-type -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-unused-command-line-argument -Wno-compound-token-split-by-macro -Wno-format-truncation -Wno-cast-function-type-strict -O3 -mcpu=native -flto=full -DNDEBUG
+LDFLAGS = $(LDFLAGS_INTERNAL) -isysroot $(PG_SYSROOT)   -Wl,-dead_strip_dylibs
+#define USE_ARMV8_CRC32C 1
+"-target-cpu" "apple-m4"
+Instrumentation level: Front-end
+Total functions: 224
+Maximum function count: 817659
+Maximum internal block count: 2638438
+Total number of blocks: 1865
+Total count: 16747091
+pg_waldump (PostgreSQL) 18.6
+1ccebd765e85b071a30354a992a01e2223eff6009e145f9357f68ebfcfd1f788  ./.deps/tuned/pg-native
+21 ARM CRC32C instructions
+pg_waldump (PostgreSQL) 18.6
+36e1314556193f398ae6e16d41b349ad5d427e3081cb286448aea991c17184f3  ./.deps/tuned/pg-pgo
+28 ARM CRC32C instructions
+hyperfine 2.0.0
+perl v5.34.1
+fixtures/bench.5LrCih
+postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)
+000000010000000000000002
+000000010000000000000041
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23068771)	60%; charging; 1:27 remaining present: true
+ lowpowermode         0

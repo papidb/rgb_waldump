@@ -1,0 +1,40 @@
+Benchmark 1: bwaldump buffered (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    387.3 ms  ±     3.9 ms     382.9 ms  …   396.5 ms
+  Memory        21.4 MiB ±     0.0 MiB     21.4 MiB …    21.4 MiB
+ 
+Benchmark 2: bwaldump 8 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    452.5 ms  ±     1.4 ms     449.8 ms  …   454.5 ms           +16.8%
+  Memory         1.7 MiB ±     0.0 MiB      1.7 MiB …     1.7 MiB          -92.1%  (12.7x less)
+ 
+Benchmark 3: bwaldump 64 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    379.5 ms  ±     3.2 ms     376.7 ms  …   388.1 ms            -2.0%
+  Memory         1.9 MiB ±     0.0 MiB      1.9 MiB …     1.9 MiB          -91.1%  (11.2x less)
+ 
+Benchmark 4: rwaldump 8 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    338.5 ms  ±     3.1 ms     334.7 ms  …   344.1 ms           -12.6%
+  Memory         1.7 MiB ±     0.0 MiB      1.7 MiB …     1.7 MiB          -92.1%  (12.7x less)
+ 
+Benchmark 5: rwaldump 64 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    257.2 ms  ±     3.0 ms     253.8 ms  …   263.5 ms           -33.6%  (1.5x faster)
+  Memory         1.9 MiB ±     0.0 MiB      1.9 MiB …     1.9 MiB          -91.2%  (11.4x less)
+ 
+Benchmark 6: pg_waldump PGO raw (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    530.7 ms  ±    13.2 ms     516.4 ms  …   559.8 ms           +37.0%  (1.4x slower)
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB          -91.5%  (11.7x less)
+ 
+Benchmark 7: pg_waldump native raw (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    590.9 ms  ±     5.9 ms     581.9 ms  …   603.4 ms           +52.6%  (1.5x slower)
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB          -91.5%  (11.8x less)
+ 
+Benchmark 8: pg_waldump PGO + normalize (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time   1220.5 ms  ±    43.7 ms    1174.6 ms  …  1308.8 ms          +215.1%  (3.2x slower)
+  Memory         4.7 MiB ±     0.0 MiB      4.6 MiB …     4.8 MiB          -78.1%  (4.6x less)
+ 

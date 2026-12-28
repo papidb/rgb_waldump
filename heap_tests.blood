@@ -1,0 +1,43 @@
+namespace bwaldump
+
+// PostgreSQL 18.6 DELETE at 0/0347BD78 from the disposable changes table.
+priv const DELETE_HEX: str = "36000000f9020000e09d470300000000100a00005aec5b5b000000007f06000005000000064000000c000000ff08f902000006001000"
+
+test "heap delete decodes a physical relation and rejects every shorter body" {
+    let raw = std.enc.hex_decode_vec(DELETE_HEX)?
+    let state = Scan { print_records: true }
+    accept(raw, 0x0347BD78, mut state)?
+    assert state.rows == "lsn=0/0347BD78 prev=0/03479DE0 xid=761 rmgr=Heap len=54 op=DELETE rel=1663/5/16390 blk=12\n"
+    for end in HEADER..raw.len() {
+        let result = try heap_blocks(raw[HEADER..end], 0x10, 0)
+        assert result.is_err()
+    }
+}
+
+test "valid CRC cannot hide a malformed heap reference" {
+    // Block ID, SAME_REL on first block, data length, main data length.
+    for pos in [24u64, 25, 26, 45] {
+        let raw = std.enc.hex_decode_vec(DELETE_HEX)?
+        raw[pos] = 128
+        let crc = std.hash.crc32c_from(std.hash.crc32c(raw[HEADER..]), raw[..20])
+        raw.put_u32_le(20, crc)
+        let r = decode(raw, 0x0347BD78)?
+        assert r.crc == crc
+        let state = Scan { print_records: true }
+        let result = try accept(raw, 0x0347BD78, mut state)
+        assert result.is_err()
+        assert state.rows.is_empty()
+    }
+}
+
+test "compressed image header includes the hole length only when flagged" {
+    let bytes = std.enc.hex_decode_vec("7c001800070001")?
+    let reader = std.bytes.Reader.new(bytes)
+    assert image_size(mut reader, 0)? == 124
+    assert reader.remaining() == 0
+    for end in 0..bytes.len() {
+        let short = std.bytes.Reader.new(bytes[..end])
+        let result = try image_size(mut short, 0)
+        assert result.is_err()
+    }
+}

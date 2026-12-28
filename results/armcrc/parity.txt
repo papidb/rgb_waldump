@@ -1,0 +1,30 @@
+Buffered, 8 KiB and 64 KiB output identical
+Rust 8 KiB and 64 KiB output identical to normalized PostgreSQL
+Both ARM CRC builds match normalized PostgreSQL at 8 and 64 KiB
+Blood CPU/LTO and both PGO builds match normalized PostgreSQL at 8 and 64 KiB
+pg-pgo 1 segment(s): 17226 matching records
+Buffered, 8 KiB and 64 KiB output identical
+Rust 8 KiB and 64 KiB output identical to normalized PostgreSQL
+Both ARM CRC builds match normalized PostgreSQL at 8 and 64 KiB
+Blood CPU/LTO and both PGO builds match normalized PostgreSQL at 8 and 64 KiB
+pg-native 1 segment(s): 17226 matching records
+Buffered, 8 KiB and 64 KiB output identical
+Rust 8 KiB and 64 KiB output identical to normalized PostgreSQL
+Both ARM CRC builds match normalized PostgreSQL at 8 and 64 KiB
+Blood CPU/LTO and both PGO builds match normalized PostgreSQL at 8 and 64 KiB
+pg-pgo 16 segment(s): 263423 matching records
+Buffered, 8 KiB and 64 KiB output identical
+Rust 8 KiB and 64 KiB output identical to normalized PostgreSQL
+Both ARM CRC builds match normalized PostgreSQL at 8 and 64 KiB
+Blood CPU/LTO and both PGO builds match normalized PostgreSQL at 8 and 64 KiB
+pg-native 16 segment(s): 263423 matching records
+Buffered, 8 KiB and 64 KiB output identical
+Rust 8 KiB and 64 KiB output identical to normalized PostgreSQL
+Both ARM CRC builds match normalized PostgreSQL at 8 and 64 KiB
+Blood CPU/LTO and both PGO builds match normalized PostgreSQL at 8 and 64 KiB
+pg-pgo 64 segment(s): 1049077 matching records
+Buffered, 8 KiB and 64 KiB output identical
+Rust 8 KiB and 64 KiB output identical to normalized PostgreSQL
+Both ARM CRC builds match normalized PostgreSQL at 8 and 64 KiB
+Blood CPU/LTO and both PGO builds match normalized PostgreSQL at 8 and 64 KiB
+pg-native 64 segment(s): 1049077 matching records

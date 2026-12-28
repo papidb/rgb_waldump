@@ -1,0 +1,222 @@
+Analysis of sampling rust-pgo (pid 82721) every 1 millisecond
+Process:         rust-pgo [82721]
+Path:            /Users/USER/*/rust-pgo
+Load Address:    0x104e9c000
+Identifier:      rust-pgo
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  bash [73971]
+Target Type:     live task
+
+Date/Time:       2026-12-28 05:46:10.466 +0100
+Launch Time:     2026-12-28 05:46:10.447 +0100
+OS Version:      macOS 26.5.1 (25F80)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+    224 Thread_239030   DispatchQueue_1: com.apple.main-thread  (serial)
+      224 start  (in dyld) + 6992  [0x187cffe00]
+        224 main  (in rust-pgo) + 40  [0x104ecf294]
+          224 _RNvNtCs4HnUPaFYODI_3std2rt19lang_start_internal  (in rust-pgo) + 872  [0x104ecdaa4]
+            224 _RNCINvNtCs4HnUPaFYODI_3std2rt10lang_startNtNtB6_7process8ExitCodeE0Csk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 16  [0x104ecf0b8]
+              224 _RINvNtNtCs4HnUPaFYODI_3std3sys9backtrace28___rust_begin_short_backtraceFENtNtB6_7process8ExitCodeB19_ECsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 12  [0x104ecefdc]
+                152 _RNvCsk1c4pQZyNVQ_8rwaldump4main  (in rust-pgo) + 1820  [0x104e9df7c]
+                + 58 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 872  [0x104e9cbd4]
+                + ! 43 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+                + ! : 23 _RNvXNvNtCsk1c4pQZyNVQ_8rwaldump7records3lsnNtB2_3LsnNtNtCs33c6YFRNgkz_4core3fmt7Display3fmt  (in rust-pgo) + 80  [0x104e9f0dc]
+                + ! : | 9 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 324  [0x104ea00f4]
+                + ! : | + 4 _RNvXsw_NtNtCs33c6YFRNgkz_4core3fmt3nummNtB7_8UpperHex3fmt  (in rust-pgo) + 48,108  [0x104ea4e44,0x104ea4e80]
+                + ! : | + 3 _RNvXsw_NtNtCs33c6YFRNgkz_4core3fmt3nummNtB7_8UpperHex3fmt  (in rust-pgo) + 108  [0x104ea4e80]
+                + ! : | + ! 2 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 24,36  [0x104ea15d8,0x104ea15e4]
+                + ! : | + ! 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | + !   1 _platform_memmove  (in libsystem_platform.dylib) + 12  [0x1880c736c]
+                + ! : | + 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 320  [0x104ea1700]
+                + ! : | + 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 84  [0x104e9f13c]
+                + ! : | 7 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+                + ! : | + 6 _RNvXsE_NtNtCs33c6YFRNgkz_4core3fmt3numyNtB7_8UpperHex3fmt  (in rust-pgo) + 104  [0x104ea4bcc]
+                + ! : | + ! 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | + ! : 2 _platform_memmove  (in libsystem_platform.dylib) + 12,460  [0x1880c736c,0x1880c752c]
+                + ! : | + ! 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 28,40  [0x104e9f104,0x104e9f110]
+                + ! : | + ! 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 284  [0x104ea16dc]
+                + ! : | + ! : 1 _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 32  [0x104ea1878]
+                + ! : | + ! 1 _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 116  [0x104ea18cc]
+                + ! : | + 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 316  [0x104ea16fc]
+                + ! : | 5 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 280,96,...  [0x104ea00c8,0x104ea0010,...]
+                + ! : | 2 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 144  [0x104ea0040]
+                + ! : |   2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : |     2 _platform_memmove  (in libsystem_platform.dylib) + 460  [0x1880c752c]
+                + ! : 4 _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo) + 292  [0x104ea24f4]
+                + ! : | 3 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | + 3 _platform_memmove  (in libsystem_platform.dylib) + 0,452,...  [0x1880c7360,0x1880c7524,...]
+                + ! : | 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 52  [0x104ea15f4]
+                + ! : 4 _RNvXsd_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impyNtB9_7Display3fmt  (in rust-pgo) + 276  [0x104ea4cec]
+                + ! : | 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | + 2 _platform_memmove  (in libsystem_platform.dylib) + 452,460  [0x1880c7524,0x1880c752c]
+                + ! : | 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 284  [0x104ea16dc]
+                + ! : | + 1 _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 16  [0x104ea1868]
+                + ! : | 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 28  [0x104e9f104]
+                + ! : 4 _RNvXsd_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impyNtB9_7Display3fmt  (in rust-pgo) + 12,112,...  [0x104ea4be4,0x104ea4c48,...]
+                + ! : 2 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 424  [0x104ea0158]
+                + ! : 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 324  [0x104ea1704]
+                + ! : 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo) + 32  [0x104ea01a0]
+                + ! : 1 _RNvXNvNtCsk1c4pQZyNVQ_8rwaldump7records3lsnNtB2_3LsnNtNtCs33c6YFRNgkz_4core3fmt7Display3fmt  (in rust-pgo) + 0  [0x104e9f08c]
+                + ! : 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | 1 DYLD-STUB$$memcpy  (in rust-pgo) + 4  [0x104ed4608]
+                + ! : 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 84  [0x104e9f13c]
+                + ! : 1 _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo) + 108  [0x104ea243c]
+                + ! 10 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 144  [0x104ea0040]
+                + ! : 8 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | 8 _platform_memmove  (in libsystem_platform.dylib) + 452,0,...  [0x1880c7524,0x1880c7360,...]
+                + ! : 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 28,44  [0x104e9f104,0x104e9f114]
+                + ! 5 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 156,24,...  [0x104ea004c,0x104e9ffc8,...]
+                + 44 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 80  [0x104e9c8bc]
+                + ! 44 _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo) + 436,556,...  [0x104ea5040,0x104ea50b8,...]
+                + 34 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 1012  [0x104e9cc60]
+                + ! 22 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+                + ! : 11 _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo) + 292  [0x104ea24f4]
+                + ! : | 6 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | + 6 _platform_memmove  (in libsystem_platform.dylib) + 452,444  [0x1880c7524,0x1880c751c]
+                + ! : | 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 28,40  [0x104e9f104,0x104e9f110]
+                + ! : | 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 284  [0x104ea16dc]
+                + ! : | + 1 _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 32  [0x104ea1878]
+                + ! : | 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 24  [0x104ea15d8]
+                + ! : | 1 _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 120  [0x104ea18d0]
+                + ! : 5 _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo) + 12,100,...  [0x104ea23dc,0x104ea2434,...]
+                + ! : 3 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | 3 _platform_memmove  (in libsystem_platform.dylib) + 0,420,...  [0x1880c7360,0x1880c7504,...]
+                + ! : 2 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo) + 32,36  [0x104ea01a0,0x104ea01a4]
+                + ! : 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 324  [0x104ea1704]
+                + ! 6 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 144  [0x104ea0040]
+                + ! : 5 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | 5 _platform_memmove  (in libsystem_platform.dylib) + 12,428,...  [0x1880c736c,0x1880c750c,...]
+                + ! : 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 28  [0x104e9f104]
+                + ! 3 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 84  [0x104e9f13c]
+                + ! 2 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96,144  [0x104ea0010,0x104ea0040]
+                + ! 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo) + 672  [0x104ea0420]
+                + 12 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 92  [0x104e9c8c8]
+                + ! 12 _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo) + 40,56,...  [0x104ea4eb4,0x104ea4ec4,...]
+                + 3 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 20,192,...  [0x104e9c880,0x104e9c92c,...]
+                + 1 _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo) + 1072  [0x104ea52bc]
+                39 _RNvCsk1c4pQZyNVQ_8rwaldump4main  (in rust-pgo) + 1208  [0x104e9dd18]
+                + 39 _RNvXsa_NtCs4HnUPaFYODI_3std2fsNtB5_4FileNtNtNtCsedtCvKIvSnI_5alloc2io4read4Read4read  (in rust-pgo) + 32  [0x104eceaa0]
+                +   39 read  (in libsystem_kernel.dylib) + 8  [0x18807a91c]
+                25 _RNvCsk1c4pQZyNVQ_8rwaldump4main  (in rust-pgo) + 1632  [0x104e9dec0]
+                + 11 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 872  [0x104e9cbd4]
+                + ! 5 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+                + ! : 3 _RNvXNvNtCsk1c4pQZyNVQ_8rwaldump7records3lsnNtB2_3LsnNtNtCs33c6YFRNgkz_4core3fmt7Display3fmt  (in rust-pgo) + 80  [0x104e9f0dc]
+                + ! : | 1 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+                + ! : | + 1 _RNvXsE_NtNtCs33c6YFRNgkz_4core3fmt3numyNtB7_8UpperHex3fmt  (in rust-pgo) + 104  [0x104ea4bcc]
+                + ! : | +   1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! : | +     1 _platform_memmove  (in libsystem_platform.dylib) + 0  [0x1880c7360]
+                + ! : | 1 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 144  [0x104ea0040]
+                + ! : | + 1 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 80  [0x104e9f138]
+                + ! : | 1 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 324  [0x104ea00f4]
+                + ! : |   1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 320  [0x104ea1700]
+                + ! : 1 _RNvXsd_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impyNtB9_7Display3fmt  (in rust-pgo) + 276  [0x104ea4cec]
+                + ! : | 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 20  [0x104ea15d4]
+                + ! : 1 _RNvXsd_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impyNtB9_7Display3fmt  (in rust-pgo) + 12  [0x104ea4be4]
+                + ! 3 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 124,144,...  [0x104ea002c,0x104ea0040,...]
+                + ! 2 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 144  [0x104ea0040]
+                + ! : 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + ! :   2 _platform_memmove  (in libsystem_platform.dylib) + 428,436  [0x1880c750c,0x1880c7514]
+                + ! 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo) + 668  [0x104ea041c]
+                + 7 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 1012  [0x104e9cc60]
+                + ! 7 _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+                + !   3 _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo) + 292  [0x104ea24f4]
+                + !   : 2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + !   : | 2 _platform_memmove  (in libsystem_platform.dylib) + 12,452  [0x1880c736c,0x1880c7524]
+                + !   : 1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 284  [0x104ea16dc]
+                + !   :   1 _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 32  [0x104ea1878]
+                + !   2 _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+                + !   : 2 _platform_memmove  (in libsystem_platform.dylib) + 452,460  [0x1880c7524,0x1880c752c]
+                + !   1 _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo) + 32  [0x104ea01a0]
+                + !   1 _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo) + 12  [0x104ea23dc]
+                + 5 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 80  [0x104e9c8bc]
+                + ! 5 _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo) + 448,472,...  [0x104ea504c,0x104ea5064,...]
+                + 2 _RINvMNtCsk1c4pQZyNVQ_8rwaldump7recordsNtB3_7Records6acceptINtNtCsedtCvKIvSnI_5alloc3vec3VechEEB5_  (in rust-pgo) + 92  [0x104e9c8c8]
+                +   2 _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo) + 40,56  [0x104ea4eb4,0x104ea4ec4]
+                5 _RNvCsk1c4pQZyNVQ_8rwaldump4main  (in rust-pgo) + 2116  [0x104e9e0a4]
+                + 5 _RNvXsh_NtNtCs4HnUPaFYODI_3std2io5stdioNtB5_10StdoutLockNtNtNtCs33c6YFRNgkz_4core2io5write5Write9write_all  (in rust-pgo) + 332  [0x104ece454]
+                +   4 _RNvYNtNtNtNtCs4HnUPaFYODI_3std3sys5stdio4unix6StdoutNtNtNtCs33c6YFRNgkz_4core2io5write5Write9write_allBa_  (in rust-pgo) + 112  [0x104ecd504]
+                +   ! 4 write  (in libsystem_kernel.dylib) + 8  [0x18807d834]
+                +   1 _RNvYNtNtNtNtCs4HnUPaFYODI_3std3sys5stdio4unix6StdoutNtNtNtCs33c6YFRNgkz_4core2io5write5Write9write_allBa_  (in rust-pgo) + 16  [0x104ecd4a4]
+                2 _RNvCsk1c4pQZyNVQ_8rwaldump4main  (in rust-pgo) + 1928  [0x104e9dfe8]
+                + 2 _platform_memmove  (in libsystem_platform.dylib) + 180,204  [0x1880c7414,0x1880c742c]
+                1 _RNvCsk1c4pQZyNVQ_8rwaldump4main  (in rust-pgo) + 1080  [0x104e9dc98]
+                  1 _RNvMs2_NtCs4HnUPaFYODI_3std2fsNtB5_4File8metadata  (in rust-pgo) + 56  [0x104eccd24]
+                    1 fstat  (in libsystem_kernel.dylib) + 8  [0x188088288]
+
+Total number in stack (recursive counted multiple, when >=5):
+        14       _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 64  [0x104e9f128]
+        14       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x1880c7360]
+        9       _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo) + 0  [0x104ea15c0]
+        9       _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo) + 0  [0x104e9f0e8]
+        6       _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 96  [0x104ea0010]
+        6       _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo) + 0  [0x104ea1858]
+        5       _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo) + 0  [0x104ea0180]
+        5       _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 0  [0x104e9ffb0]
+        5       _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo) + 144  [0x104ea0040]
+        5       _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo) + 0  [0x104ea4e8c]
+
+Sort by top of stack, same collapsed (when >= 5):
+        _RNvNtCs8ZQ3SJTSZk5_6crc32c10hw_aarch646crc32c  (in rust-pgo)        64
+        _platform_memmove  (in libsystem_platform.dylib)        41
+        read  (in libsystem_kernel.dylib)        39
+        _RNvNtCs33c6YFRNgkz_4core3fmt5write  (in rust-pgo)        17
+        _RNvXNvNtNtCs33c6YFRNgkz_4core2io5write17default_write_fmtINtB2_7AdapterINtNtCsedtCvKIvSnI_5alloc3vec3VechEENtNtB8_3fmt5Write9write_strCsk1c4pQZyNVQ_8rwaldump  (in rust-pgo)        14
+        _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter12pad_integral  (in rust-pgo)        10
+        _RNvXs8_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impmNtB9_7Display3fmt  (in rust-pgo)        7
+        _RNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB5_9Formatter3pad  (in rust-pgo)        6
+        _RNvNvMsa_NtCs33c6YFRNgkz_4core3fmtNtB7_9Formatter12pad_integral12write_prefix  (in rust-pgo)        6
+        _RNvXsd_NtNtNtCs33c6YFRNgkz_4core3fmt3num3impyNtB9_7Display3fmt  (in rust-pgo)        5
+
+Binary Images:
+       0x104e9c000 -        0x104ee24b7 +rust-pgo (0) <AD29309C-A33D-382C-8C51-22BB1DFD95DB> /Users/*/rust-pgo
+       0x187c58000 -        0x187caab4b  libobjc.A.dylib (951.7) <FF1D8AE4-ABEF-35F1-A30A-1183B9CB414F> /usr/lib/libobjc.A.dylib
+       0x187cab000 -        0x187cdfd07  libdyld.dylib (1378) <B147D877-D0C2-388F-B38D-D3132E39905F> /usr/lib/system/libdyld.dylib
+       0x187ce0000 -        0x187d86217  dyld (1.0.0 - 1378) <A237EF81-B68B-37BA-A165-92C965529534> /usr/lib/dyld
+       0x187d87000 -        0x187d8a228  libsystem_blocks.dylib (96) <CC947089-488D-316B-A9C7-46DEC0F73145> /usr/lib/system/libsystem_blocks.dylib
+       0x187d8b000 -        0x187ddf55f  libxpc.dylib (3102.120.13) <C40FCAE8-7A17-3D82-87CB-3DA4802ADEF1> /usr/lib/system/libxpc.dylib
+       0x187de0000 -        0x187e009ff  libsystem_trace.dylib (1861.120.4) <D0FABAB3-5AE7-3F10-8C62-60CBF5D70850> /usr/lib/system/libsystem_trace.dylib
+       0x187e01000 -        0x187eaf5f7  libcorecrypto.dylib (1922.121.1) <A01A158D-6FE7-3B1C-A2C4-6BCB90D7314A> /usr/lib/system/libcorecrypto.dylib
+       0x187eb0000 -        0x187f001d7  libsystem_malloc.dylib (812.100.31) <5FAE4807-4D2B-3A95-A63A-DD96D3DA11B4> /usr/lib/system/libsystem_malloc.dylib
+       0x187f01000 -        0x187f4823f  libdispatch.dylib (1542.100.32) <F071EFE4-299F-3089-ACC4-0025B8FFB52A> /usr/lib/system/libdispatch.dylib
+       0x187f49000 -        0x187f4bffb  libsystem_featureflags.dylib (103) <71FCFFBD-85F8-3365-AFE0-BECEA4369122> /usr/lib/system/libsystem_featureflags.dylib
+       0x187f4c000 -        0x187fccd9f  libsystem_c.dylib (1752.120.2) <694B7881-1BF3-3D0F-8F19-B50AE4E8EF8A> /usr/lib/system/libsystem_c.dylib
+       0x187fcd000 -        0x18805dae7  libc++.1.dylib (2100.43) <5013C0F8-84A9-3B56-9FEB-C353816A750F> /usr/lib/libc++.1.dylib
+       0x18805e000 -        0x18807875f  libc++abi.dylib (2100.43) <E482D257-E5A0-3816-BD97-7B39342958DA> /usr/lib/libc++abi.dylib
+       0x188079000 -        0x1880b62af  libsystem_kernel.dylib (12377.121.6) <CC1CF985-BC65-3725-809F-4C1E36B8F4BA> /usr/lib/system/libsystem_kernel.dylib
+       0x1880b7000 -        0x1880c3b3b  libsystem_pthread.dylib (539.100.4) <4F33683C-18C8-39A1-800B-2E3BD43BCC13> /usr/lib/system/libsystem_pthread.dylib
+       0x1880c4000 -        0x1880cc963  libsystem_platform.dylib (375.120.2) <160FD864-8D15-36FC-9E97-9725388CFAFE> /usr/lib/system/libsystem_platform.dylib
+       0x1880cd000 -        0x1880fc6eb  libsystem_info.dylib (600) <3D62F2D9-F516-31BF-83C7-E203D872300B> /usr/lib/system/libsystem_info.dylib
+       0x18c094000 -        0x18c09de5f  libsystem_darwin.dylib (1752.120.2) <8858F025-745A-388E-9544-080781CC9A69> /usr/lib/system/libsystem_darwin.dylib
+       0x18c4ff000 -        0x18c5111b6  libsystem_notify.dylib (348.120.4) <64D76451-1E0C-369B-A631-54DA3140E083> /usr/lib/system/libsystem_notify.dylib
+       0x18e7cc000 -        0x18e7e6f7b  libsystem_networkextension.dylib (2226.121.1) <0331EE20-A1FB-3C0D-990A-F65939CFF505> /usr/lib/system/libsystem_networkextension.dylib
+       0x18e869000 -        0x18e880fdf  libsystem_asl.dylib (406) <F40838DF-2F15-3F62-970F-DEE25706BF1B> /usr/lib/system/libsystem_asl.dylib
+       0x190427000 -        0x19042f387  libsystem_symptoms.dylib (2169.120.7) <F5029F5C-1BF3-31C7-892E-BC8606AC829E> /usr/lib/system/libsystem_symptoms.dylib
+       0x1946cb000 -        0x194703257  libsystem_containermanager.dylib (725.120.2) <518BE44D-AA31-31E6-B44B-A37AD5E47040> /usr/lib/system/libsystem_containermanager.dylib
+       0x195adc000 -        0x195ae05d7  libsystem_configuration.dylib (1405.120.5) <0F7BBC1C-3D50-3E59-A31F-E4672A80BCEB> /usr/lib/system/libsystem_configuration.dylib
+       0x195ae1000 -        0x195ae78cf  libsystem_sandbox.dylib (2680.120.12) <EC3A75EA-44C0-3A0B-9BF7-71C117B0A9C6> /usr/lib/system/libsystem_sandbox.dylib
+       0x19713b000 -        0x19713e1fb  libquarantine.dylib (196.120.2) <5849009B-ACA3-3796-94C4-BBDF8D300EBA> /usr/lib/system/libquarantine.dylib
+       0x1978da000 -        0x1978e0d03  libsystem_coreservices.dylib (191.4.5) <9576143B-C303-35A3-BA63-1FD06EDA2BB1> /usr/lib/system/libsystem_coreservices.dylib
+       0x197e65000 -        0x197ea2a77  libsystem_m.dylib (3312.100.1) <A7E0863C-101A-31A0-922B-ED9B02626151> /usr/lib/system/libsystem_m.dylib
+       0x197ea4000 -        0x197ea7527  libmacho.dylib (1378) <755441B4-C034-3E3A-8E3C-F424FBB28261> /usr/lib/system/libmacho.dylib
+       0x197ec1000 -        0x197ece3a7  libcommonCrypto.dylib (600035) <CE357BB1-2D49-37CC-9FFE-D093936B1475> /usr/lib/system/libcommonCrypto.dylib
+       0x197ecf000 -        0x197ed8ca3  libunwind.dylib (2100.2) <FC8F0C4E-6FB0-3E27-ABEF-B0FA720CD5E4> /usr/lib/system/libunwind.dylib
+       0x197ee1000 -        0x197eeb7ff  libcopyfile.dylib (240) <8ACFAC7A-88E9-3EF4-853F-A9140FF110E5> /usr/lib/system/libcopyfile.dylib
+       0x197eec000 -        0x197eef987  libcompiler_rt.dylib (103.3) <AA79151F-C19D-3C7C-92F8-B10F04D82C1C> /usr/lib/system/libcompiler_rt.dylib
+       0x197ef0000 -        0x197ef478b  libsystem_collections.dylib (1752.120.2) <72DB5BE7-EF78-37D0-8AAD-53E37CFE4287> /usr/lib/system/libsystem_collections.dylib
+       0x197ef5000 -        0x197ef84cf  libsystem_secinit.dylib (168.100.7) <E525C566-CDA4-3D99-B12B-1615FD54A1F3> /usr/lib/system/libsystem_secinit.dylib
+       0x197ef9000 -        0x197efbbf7  libremovefile.dylib (85.100.6) <635E661D-80A7-340D-A165-3F7D318FDFC9> /usr/lib/system/libremovefile.dylib
+       0x197efc000 -        0x197efcf27  libkeymgr.dylib (31) <8C08891A-DF1C-3DCC-AB64-4742FD6BE9BA> /usr/lib/system/libkeymgr.dylib
+       0x197efd000 -        0x197f05e37  libsystem_dnssd.dylib (2881.120.11) <6F45DF3F-233B-3BC3-BA8C-B43E7DA884BF> /usr/lib/system/libsystem_dnssd.dylib
+       0x197f06000 -        0x197f0b09b  libcache.dylib (95) <189B576E-6176-3F82-8FA4-5914B0BEAEE7> /usr/lib/system/libcache.dylib
+       0x197f0c000 -        0x197f0dce3  libSystem.B.dylib (1356) <D65E4112-C151-3FF8-BEB7-4841436012D6> /usr/lib/libSystem.B.dylib
+       0x28b143000 -        0x28b14a349  libRosetta.dylib (367.9) <8651ED4F-6506-3788-B56B-32EE414A85CA> /usr/lib/libRosetta.dylib
+       0x28cd60000 -        0x28cd63a4b  libsystem_darwindirectory.dylib (122) <CF277A2C-C818-3F16-8B3F-3C7B39FCD164> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28cd64000 -        0x28cd6d5d3  libsystem_eligibility.dylib (319.121.1) <DDAC0531-0262-3DDC-8EC8-80EB9438847A> /usr/lib/system/libsystem_eligibility.dylib
+       0x28cd6e000 -        0x28cd7588b  libsystem_sanitizers.dylib (26.1) <44C4234F-8B2D-38D3-A774-B4B3C75AF3A7> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28cd76000 -        0x28cd76bb7  libsystem_trial.dylib (474.2.18.2) <68C583BA-AFF5-3916-86AE-6E38BFEF98D6> /usr/lib/system/libsystem_trial.dylib

@@ -1,0 +1,64 @@
+Blood BLOOD_CPU=apple-m4 --release --opt 3 --lto full --symbols; --pgo generate then use
+Rust -C target-cpu=native; -C profile-generate then profile-use; vp-counters-per-site=32 during training
+Training on ./fixtures/run.Ug3gts
+ok: built bwaldump.main -> ./.deps/tuned/blood-native
+ok: built bwaldump.main -> ./.deps/tuned/training.Zs2JTS/blood-gen
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 407
+Maximum function count: 1307904
+Maximum internal block count: 12050432
+Total number of blocks: 4116
+Total count: 23546544
+warning: pgo: 0 stale fn(s) [llvm discard bound: up to 0 count], 215 live fn(s) unprofiled across 24/36 unit(s) (coverage: provenance unknown)
+  re-collect with --pgo=generate, merge with the compiler's matching llvm-profdata (e.g. `xcrun llvm-profdata` for Apple clang on macOS), and pass --pgo=use
+ok: built bwaldump.main -> ./.deps/tuned/blood-pgo
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crc32c v0.6.9
+   Compiling rwaldump v0.1.0 (./rust)
+    Finished `release` profile [optimized] target(s) in 2.13s
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 37
+Maximum function count: 529366
+Maximum internal block count: 12050432
+Total number of blocks: 611
+Total count: 15800121
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crc32c v0.6.9
+   Compiling rwaldump v0.1.0 (./rust)
+    Finished `release` profile [optimized] target(s) in 2.12s
+a19e683a4f2c93589f21485f7d62fca06c0d799cff3f02bccad4533648cb7e71  ./.deps/tuned/blood-native
+0 ARM CRC32C instructions
+cc5f08581d024bed7ea477156ea620f233c454ee993da1fa2f6ff2e7f9d828a8  ./.deps/tuned/blood-pgo
+0 ARM CRC32C instructions
+3bcd560e98a3cc1df26abdfc11fd64324d7ed1792b0f21b12a608763bc19968c  ./.deps/tuned/rust-pgo
+108 ARM CRC32C instructions
+ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+ok: built bwaldump.main -> ./.deps/tuned/blood-arm
+ok: built bwaldump.main -> ./.deps/arm-build.KybtOC/gen
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 405
+Maximum function count: 1307904
+Maximum internal block count: 12050432
+Total number of blocks: 4089
+Total count: 25148909
+warning: pgo: 0 stale fn(s) [llvm discard bound: up to 0 count], 215 live fn(s) unprofiled across 24/36 unit(s) (coverage: provenance unknown)
+  re-collect with --pgo=generate, merge with the compiler's matching llvm-profdata (e.g. `xcrun llvm-profdata` for Apple clang on macOS), and pass --pgo=use
+ok: built bwaldump.main -> ./.deps/tuned/blood-arm-pgo
+a574c02295403c4f41ac4451fa882f3887506aec287cd0fa60a2586a59917312  ./.deps/tuned/blood-arm
+00000001000057ac	crc32cx	w11, w11, x13
+000000010000584c	crc32cw	w11, w11, w13
+0000000100005874	crc32ch	w11, w11, w13
+0000000100005888	crc32cb	w11, w11, w12
+0000000100005890	crc32cx	w11, w11, x12
+0000000100005894	crc32cx	w11, w11, x0
+000000010000589c	crc32cw	w11, w11, w12
+8dba25a361f7659525cc387d65d8b744ed01d0529d0aa5a7eb90227e571075d3  ./.deps/tuned/blood-arm-pgo
+000000010000493c	crc32cx	w9, w9, x11
+0000000100004968	crc32cw	w9, w9, w11
+0000000100004990	crc32ch	w9, w9, w11
+00000001000049a4	crc32cb	w9, w9, w10
+00000001000049ac	crc32cx	w9, w9, x10
+00000001000049b0	crc32cx	w9, w9, x12
+00000001000049b8	crc32cw	w9, w9, w10

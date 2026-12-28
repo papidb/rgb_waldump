@@ -1,0 +1,8 @@
+Package {
+    name: "bwaldump"
+    entry: "bwaldump.main"
+    toolchain: "0.0.25"
+    ffi: Ffi {
+        symbols: ["llvm.aarch64.crc32cx", "llvm.aarch64.crc32cw", "llvm.aarch64.crc32ch", "llvm.aarch64.crc32cb"]
+    }
+}

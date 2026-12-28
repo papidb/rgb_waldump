@@ -1,0 +1,163 @@
+namespace bwaldump
+
+priv const PAGE: u64 = 8192
+priv const SEGMENT: u64 = 16777216
+priv const MAX_RECORD: u32 = 1020 * 1024 * 1024
+
+priv struct Error { at: u64, message: str }
+
+priv fn lsn(addr: u64) -> str {
+    let hi = std.text.fmt_hex_u64_upper(addr >> 32, 1)
+    let lo = std.text.fmt_hex_u64_upper(addr & 0xFFFFFFFF, 8)
+    "$hi/$lo"
+}
+
+priv fn check_size(n: u64) fails { Error } {
+    if n < SEGMENT { fail Error { at: n, message: "truncated segment: expected $SEGMENT bytes, got $n" } }
+    if n > SEGMENT { fail Error { at: SEGMENT, message: "expected one $SEGMENT-byte segment, got $n bytes" } }
+}
+
+// PostgreSQL 18 xlog_internal.h, little-endian, MAXALIGN 8.
+priv fn scan(chunk: [u8], offset: u64, verify: bool, mut state: Scan, mut partial: std.bytes.Bytes) -> str fails { Error } {
+    if chunk.len() % PAGE != 0 { fail Error { at: offset, message: "truncated WAL page" } }
+    if offset == 0 {
+        state.switched = false
+        state.zero_tail = false
+    }
+    let previous = state.timeline
+    let out: str = ""
+    for p in 0..(chunk.len() / PAGE) {
+        let local = p * PAGE
+        let data = chunk[local..local + PAGE]
+        let at = offset + local
+        let i = at / PAGE
+        let magic = std.bytes.load_u16_le(data, 0)
+        if state.zero_tail || (magic == 0 && i > 0) {
+            if verify && !state.switched { fail Error { at, message: "zero page before XLOG_SWITCH" } }
+            // CopyXLogRecordToWAL clears entire unused pages after XLOG_SWITCH.
+            for j in local..chunk.len() {
+                if chunk[j] != 0 { fail Error { at, message: "zero magic with nonzero data at byte ${offset + j}" } }
+            }
+            if !verify && !state.zero_tail { out.push("zero_tail_pages=${SEGMENT / PAGE - i}\n") }
+            state.zero_tail = true
+            break
+        }
+        if magic != 0xD118 { fail Error { at, message: "invalid WAL magic: expected 0xD118" } }
+        let info = std.bytes.load_u16_le(data, 2)
+        let tli = std.bytes.load_u32_le(data, 4)
+        let addr = std.bytes.load_u64_le(data, 8)
+        let rem = std.bytes.load_u32_le(data, 16)
+        let base = if at == 0 { addr } else { state.segment * SEGMENT }
+        if info > 15 { fail Error { at, message: "unknown WAL page flags $info" } }
+        let long_header = (info & 2) != 0
+        if long_header != (i == 0) { fail Error { at, message: "long header required on first page only" } }
+        if tli == 0 || tli < previous { fail Error { at, message: "invalid timeline $tli after $previous" } }
+        previous = tli
+        // Alignment guarantees base + at fits even for the last possible segment.
+        if base % SEGMENT != 0 { fail Error { at, message: "unaligned segment start ${lsn(base)}" } }
+        if addr != base + at { fail Error { at, message: "page address ${lsn(addr)}, expected ${lsn(base + at)}" } }
+        if ((info & 1) != 0) != (rem != 0) || rem >= MAX_RECORD {
+            fail Error { at, message: "invalid continuation length $rem for flags $info" }
+        }
+        if !verify {
+            let flags = std.text.fmt_hex_u64_upper(info.to_u64(), 4)
+            out.push("page=$i addr=${lsn(addr)} magic=D118 flags=$flags tli=$tli rem=$rem")
+        }
+        if long_header {
+            let system = std.bytes.load_u64_le(data, 24)
+            let size = std.bytes.load_u32_le(data, 32)
+            let block = std.bytes.load_u32_le(data, 36)
+            if size.to_u64() != SEGMENT { fail Error { at, message: "segment size $size, expected $SEGMENT" } }
+            if block.to_u64() != PAGE { fail Error { at, message: "WAL block size $block, expected $PAGE" } }
+            if state.timeline != 0 {
+                if system != state.system { fail Error { at, message: "database system identifier changed" } }
+                if base / SEGMENT != state.segment + 1 { fail Error { at, message: "nonconsecutive segment at ${lsn(base)}" } }
+            }
+            state.system = system
+            state.segment = base / SEGMENT
+            if !verify { out.push(" header=40 sysid=$system segment=$size block=$block\n") }
+        } else if !verify {
+            out.push(" header=24\n")
+        }
+        if verify {
+            if state.switched { fail Error { at, message: "populated page after XLOG_SWITCH" } }
+            if (info & 8) != 0 { fail Error { at, message: "overwrite continuation requires recovery history" } }
+            read_page(data, addr, rem.to_u64(), mut state, mut partial)?
+        }
+        state.timeline = tli
+    }
+    out
+}
+
+priv fn dump(path: str, verify: bool, chunk_size: u64, mut state: Scan, mut partial: std.bytes.Bytes) needs { std.sys.Fs, std.sys.Stdio } fails { Error, std.sys.IoError } {
+    let fd = std.sys.Fs.open(path, .Read)?
+    defer { let _ = try std.sys.Fs.close(move fd) }
+    check_size(std.sys.Fs.size(fd)?)?
+    let bytes = std.bytes.Bytes.with_capacity(chunk_size)
+    let offset: u64 = 0
+    while offset < SEGMENT {
+        let want = std.num.min(chunk_size, SEGMENT - offset)
+        bytes.clear()
+        while bytes.len() < want {
+            let have = bytes.len()
+            let n = std.sys.Fs.read_at(fd, offset + have, want - have, mut bytes)?
+            if n == 0 { fail Error { at: offset + have, message: "truncated segment during read" } }
+        }
+        let text = scan(bytes, offset, verify, mut state, mut partial)?
+        if !text.is_empty() { std.sys.Stdio.write_out(text)? }
+        if !state.rows.is_empty() {
+            std.sys.Stdio.write_out(state.rows)?
+            state.rows.clear()
+        }
+        offset += want
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        let records = args.len() > 0 && args[0] == "--records"
+        let verify = records || (args.len() > 0 && args[0] == "--verify")
+        let first: u64 = if verify { 1 } else { 0 }
+        if args.len() <= first || (!verify && args.len() != 1) {
+            std.sys.Stdio.eprintln("usage: bwaldump SEGMENT | bwaldump (--verify | --records) SEGMENT [SEGMENT ...]")
+            return 2
+        }
+        let pages: u64 = 8
+        if std.sys.Env.var("BWALDUMP_PAGES_PER_READ") is .Some(value) {
+            pages = std.num.parse_u64(value) ?? 0
+            if pages == 0 || pages > SEGMENT / PAGE {
+                std.sys.Stdio.eprintln("bwaldump: BWALDUMP_PAGES_PER_READ must be 1..2048")
+                return 2
+            }
+        }
+        let state = Scan { print_records: records }
+        let partial = std.bytes.Bytes.new()
+        for i in first..args.len() {
+            dump(args[i], verify, pages * PAGE, mut state, mut partial) catch {
+                Error { at, message } => {
+                    std.sys.Stdio.eprintln("bwaldump: ${args[i]}: byte $at: $message")
+                    return 1
+                }
+                std.sys.IoError { .. } => {
+                    std.sys.Stdio.eprintln("bwaldump: I/O error reading ${args[i]} or writing stdout")
+                    return 1
+                }
+            }
+        }
+        if verify {
+            if state.remaining != 0 {
+                std.sys.Stdio.eprintln("bwaldump: truncated record at ${lsn(state.start)}: need ${state.remaining} bytes from next segment")
+                return 1
+            }
+            if records { return 0 }
+            std.sys.Stdio.write_out("verified=${state.count} cross_page=${state.crossed} split_header=${state.split} cross_segment=${state.across} multi_page=${state.multi}\n") catch {
+                std.sys.IoError { .. } => {
+                    std.sys.Stdio.eprintln("bwaldump: cannot write summary")
+                    return 1
+                }
+            }
+        }
+        0
+    }
+}

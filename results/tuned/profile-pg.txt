@@ -1,0 +1,299 @@
+Analysis of sampling pg-pgo (pid 43347) every 1 millisecond
+Process:         pg-pgo [43347]
+Path:            /Users/USER/*/pg-pgo
+Load Address:    0x100da4000
+Identifier:      pg-pgo
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  bash [36175]
+Target Type:     live task
+
+Date/Time:       2026-12-28 05:12:39.928 +0100
+Launch Time:     2026-12-28 05:12:39.911 +0100
+OS Version:      macOS 26.5.1 (25F80)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+    431 Thread_143113   DispatchQueue_1: com.apple.main-thread  (serial)
+      431 start  (in dyld) + 6992  [0x187cffe00]
+        151 main  (in pg-pgo) + 1648  [0x100da8580]
+        + 74 XLogReadRecord  (in pg-pgo) + 1680  [0x100dab4f4]
+        + ! 74 ReadPageInternal  (in pg-pgo) + 144  [0x100dac7e4]
+        + !   73 WALDumpReadPage  (in pg-pgo) + 196  [0x100da9a74]
+        + !   : 73 pread  (in libsystem_kernel.dylib) + 8  [0x18807b650]
+        + !   1 WALDumpReadPage  (in pg-pgo) + 324  [0x100da9af4]
+        + !     1 WALDumpOpenSegment  (in pg-pgo) + 144  [0x100da9c64]
+        + !       1 open  (in libsystem_kernel.dylib) + 64  [0x1880858f0]
+        + !         1 __open  (in libsystem_kernel.dylib) + 8  [0x18807a694]
+        + 67 XLogReadRecord  (in pg-pgo) + 600,2016,...  [0x100dab0bc,0x100dab644,...]
+        + 6 XLogReadRecord  (in pg-pgo) + 1300  [0x100dab378]
+        + ! 6 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x1880c7414]
+        + 2 XLogReadRecord  (in pg-pgo) + 1360  [0x100dab3b4]
+        + ! 1 DYLD-STUB$$memcpy  (in pg-pgo) + 4  [0x100db13d4]
+        + ! 1 _platform_memmove  (in libsystem_platform.dylib) + 452  [0x1880c7524]
+        + 1 XLogReadRecord  (in pg-pgo) + 1652  [0x100dab4d8]
+        + ! 1 _platform_memmove  (in libsystem_platform.dylib) + 460  [0x1880c752c]
+        + 1 XLogReadRecord  (in pg-pgo) + 1896  [0x100dab5cc]
+        +   1 _platform_memmove  (in libsystem_platform.dylib) + 444  [0x1880c751c]
+        109 main  (in pg-pgo) + 1844  [0x100da8644]
+        + 92 pg_printf  (in pg-pgo) + 96  [0x100db11c8]
+        + ! 56 dopr  (in pg-pgo) + 324,360,...  [0x100daec48,0x100daec6c,...]
+        + ! 14 dopr  (in pg-pgo) + 132  [0x100daeb88]
+        + ! : 12 strchrnul  (in libsystem_c.dylib) + 248,124,...  [0x187fb2de4,0x187fb2d68,...]
+        + ! : 2 DYLD-STUB$$strchrnul  (in pg-pgo) + 4  [0x100db14d0]
+        + ! 9 dopr  (in pg-pgo) + 200  [0x100daebcc]
+        + ! : 8 _platform_memmove  (in libsystem_platform.dylib) + 452,0,...  [0x1880c7524,0x1880c7360,...]
+        + ! : 1 DYLD-STUB$$memmove  (in pg-pgo) + 4  [0x100db13e0]
+        + ! 5 dopr  (in pg-pgo) + 1184  [0x100daefa4]
+        + ! : 4 _platform_memset  (in libsystem_platform.dylib) + 200,12  [0x1880c7158,0x1880c709c]
+        + ! : 1 DYLD-STUB$$memset  (in pg-pgo) + 4  [0x100db13ec]
+        + ! 4 dopr  (in pg-pgo) + 896  [0x100daee84]
+        + ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 12,452,...  [0x1880c736c,0x1880c7524,...]
+        + ! : 1 DYLD-STUB$$memmove  (in pg-pgo) + 4  [0x100db13e0]
+        + ! 2 dopr  (in pg-pgo) + 1984  [0x100daf2c4]
+        + ! : 2 _platform_memmove  (in libsystem_platform.dylib) + 452  [0x1880c7524]
+        + ! 1 dopr  (in pg-pgo) + 1896  [0x100daf26c]
+        + ! : 1 _platform_strlen  (in libsystem_platform.dylib) + 80  [0x1880c4b10]
+        + ! 1 strchrnul  (in libsystem_c.dylib) + 292  [0x187fb2e10]
+        + 17 pg_printf  (in pg-pgo) + 128  [0x100db11e8]
+        +   7 fwrite  (in libsystem_c.dylib) + 356  [0x187f6c48c]
+        +   : 4 funlockfile  (in libsystem_c.dylib) + 40  [0x187f5c3b4]
+        +   : | 1 DYLD-STUB$$pthread_mutex_unlock  (in libsystem_c.dylib) + 12  [0x187fc5c48]
+        +   : | 1 _pthread_mutex_firstfit_unlock_slow  (in libsystem_pthread.dylib) + 56  [0x1880b8af0]
+        +   : | 1 _pthread_mutex_unlock_init_slow  (in libsystem_pthread.dylib) + 72  [0x1880b8a5c]
+        +   : | 1 pthread_mutex_unlock  (in libsystem_pthread.dylib) + 12  [0x1880b8950]
+        +   : 1 funlockfile  (in libsystem_c.dylib) + 24  [0x187f5c3a4]
+        +   : | 1 DYLD-STUB$$__error  (in libsystem_c.dylib) + 12  [0x187fc4f98]
+        +   : 1 funlockfile  (in libsystem_c.dylib) + 44  [0x187f5c3b8]
+        +   : | 1 DYLD-STUB$$__error  (in libsystem_c.dylib) + 12  [0x187fc4f98]
+        +   : 1 pthread_mutex_unlock  (in libsystem_pthread.dylib) + 160  [0x1880b89e4]
+        +   6 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        +   : 2 __sfvwrite  (in libsystem_c.dylib) + 380  [0x187f50d58]
+        +   : | 2 _platform_memmove  (in libsystem_platform.dylib) + 0,224  [0x1880c7360,0x1880c7440]
+        +   : 2 __sfvwrite  (in libsystem_c.dylib) + 0  [0x187f50bdc]
+        +   : 1 __sfvwrite  (in libsystem_c.dylib) + 228  [0x187f50cc0]
+        +   : | 1 __sflush  (in libsystem_c.dylib) + 232  [0x187f5c304]
+        +   : |   1 _swrite  (in libsystem_c.dylib) + 108  [0x187f5e264]
+        +   : |     1 __swrite  (in libsystem_c.dylib) + 24  [0x187f7cbbc]
+        +   : |       1 __write_nocancel  (in libsystem_kernel.dylib) + 8  [0x18807dbe4]
+        +   : 1 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        +   :   1 __sfvwrite  (in libsystem_c.dylib) + 60  [0x187f50c18]
+        +   4 fwrite  (in libsystem_c.dylib) + 164  [0x187f6c3cc]
+        +     3 flockfile  (in libsystem_c.dylib) + 40  [0x187f5c208]
+        +     | 1 DYLD-STUB$$pthread_mutex_lock  (in libsystem_c.dylib) + 12  [0x187fc5c28]
+        +     | 1 _pthread_mutex_lock_init_slow  (in libsystem_pthread.dylib) + 24  [0x1880b851c]
+        +     | 1 pthread_mutex_lock  (in libsystem_pthread.dylib) + 12  [0x1880b8408]
+        +     1 flockfile  (in libsystem_c.dylib) + 44  [0x187f5c20c]
+        +       1 DYLD-STUB$$__error  (in libsystem_c.dylib) + 12  [0x187fc4f98]
+        46 main  (in pg-pgo) + 2036  [0x100da8704]
+        + 46 appendStringInfo  (in pg-pgo) + 124  [0x100dad7ac]
+        +   25 dopr  (in pg-pgo) + 104,208,...  [0x100daeb6c,0x100daebd4,...]
+        +   14 dopr  (in pg-pgo) + 132  [0x100daeb88]
+        +   ! 12 strchrnul  (in libsystem_c.dylib) + 124,32,...  [0x187fb2d68,0x187fb2d0c,...]
+        +   ! 2 DYLD-STUB$$strchrnul  (in pg-pgo) + 4  [0x100db14d0]
+        +   3 dopr  (in pg-pgo) + 200  [0x100daebcc]
+        +   ! 2 _platform_memmove  (in libsystem_platform.dylib) + 12,452  [0x1880c736c,0x1880c7524]
+        +   ! 1 DYLD-STUB$$memmove  (in pg-pgo) + 4  [0x100db13e0]
+        +   3 dopr  (in pg-pgo) + 896  [0x100daee84]
+        +   ! 3 _platform_memmove  (in libsystem_platform.dylib) + 452,12  [0x1880c7524,0x1880c736c]
+        +   1 strchrnul  (in libsystem_c.dylib) + 292  [0x187fb2e10]
+        31 main  (in pg-pgo) + 1872  [0x100da8660]
+        + 19 pg_printf  (in pg-pgo) + 96  [0x100db11c8]
+        + ! 6 dopr  (in pg-pgo) + 132  [0x100daeb88]
+        + ! : 5 strchrnul  (in libsystem_c.dylib) + 32,140,...  [0x187fb2d0c,0x187fb2d78,...]
+        + ! : 1 DYLD-STUB$$strchrnul  (in pg-pgo) + 4  [0x100db14d0]
+        + ! 5 dopr  (in pg-pgo) + 1088  [0x100daef44]
+        + ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 0,452,...  [0x1880c7360,0x1880c7524,...]
+        + ! : 2 DYLD-STUB$$memmove  (in pg-pgo) + 4  [0x100db13e0]
+        + ! 3 dopr  (in pg-pgo) + 116,132,...  [0x100daeb78,0x100daeb88,...]
+        + ! 2 dopr  (in pg-pgo) + 1024  [0x100daef04]
+        + ! : 1 DYLD-STUB$$strlen  (in pg-pgo) + 4  [0x100db1518]
+        + ! : 1 _platform_strlen  (in libsystem_platform.dylib) + 80  [0x1880c4b10]
+        + ! 2 strchrnul  (in libsystem_c.dylib) + 292  [0x187fb2e10]
+        + ! 1 dopr  (in pg-pgo) + 200  [0x100daebcc]
+        + !   1 _platform_memmove  (in libsystem_platform.dylib) + 0  [0x1880c7360]
+        + 10 pg_printf  (in pg-pgo) + 128  [0x100db11e8]
+        + ! 7 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        + ! : 5 __sfvwrite  (in libsystem_c.dylib) + 380  [0x187f50d58]
+        + ! : | 4 _platform_memmove  (in libsystem_platform.dylib) + 0,452  [0x1880c7360,0x1880c7524]
+        + ! : | 1 __sfvwrite  (in libsystem_c.dylib) + 492  [0x187f50dc8]
+        + ! : 1 __sfvwrite  (in libsystem_c.dylib) + 928  [0x187f50f7c]
+        + ! : 1 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        + ! :   1 __sfvwrite  (in libsystem_c.dylib) + 100  [0x187f50c40]
+        + ! 2 fwrite  (in libsystem_c.dylib) + 356  [0x187f6c48c]
+        + ! : 1 _pthread_mutex_firstfit_unlock_slow  (in libsystem_pthread.dylib) + 236  [0x1880b8ba4]
+        + ! : 1 funlockfile  (in libsystem_c.dylib) + 8  [0x187f5c394]
+        + ! 1 fwrite  (in libsystem_c.dylib) + 164  [0x187f6c3cc]
+        + !   1 flockfile  (in libsystem_c.dylib) + 40  [0x187f5c208]
+        + !     1 _pthread_mutex_lock_init_slow  (in libsystem_pthread.dylib) + 100  [0x1880b8568]
+        + 1 fwrite  (in libsystem_c.dylib) + 388  [0x187f6c4ac]
+        + 1 pg_printf  (in pg-pgo) + 96  [0x100db11c8]
+        22 main  (in pg-pgo) + 2124  [0x100da875c]
+        + 12 pg_printf  (in pg-pgo) + 128  [0x100db11e8]
+        + ! 5 fwrite  (in libsystem_c.dylib) + 356  [0x187f6c48c]
+        + ! : 2 funlockfile  (in libsystem_c.dylib) + 40  [0x187f5c3b4]
+        + ! : | 2 _pthread_mutex_firstfit_unlock_slow  (in libsystem_pthread.dylib) + 68,176  [0x1880b8afc,0x1880b8b68]
+        + ! : 1 funlockfile  (in libsystem_c.dylib) + 24  [0x187f5c3a4]
+        + ! : | 1 DYLD-STUB$$__error  (in libsystem_c.dylib) + 12  [0x187fc4f98]
+        + ! : 1 funlockfile  (in libsystem_c.dylib) + 44  [0x187f5c3b8]
+        + ! : | 1 DYLD-STUB$$__error  (in libsystem_c.dylib) + 12  [0x187fc4f98]
+        + ! : 1 pthread_mutex_unlock  (in libsystem_pthread.dylib) + 160  [0x1880b89e4]
+        + ! 4 fwrite  (in libsystem_c.dylib) + 164  [0x187f6c3cc]
+        + ! : 3 flockfile  (in libsystem_c.dylib) + 40  [0x187f5c208]
+        + ! : | 1 DYLD-STUB$$pthread_mutex_lock  (in libsystem_c.dylib) + 12  [0x187fc5c28]
+        + ! : | 1 _pthread_mutex_firstfit_lock_slow  (in libsystem_pthread.dylib) + 64  [0x1880b8848]
+        + ! : | 1 _pthread_mutex_lock_init_slow  (in libsystem_pthread.dylib) + 24  [0x1880b851c]
+        + ! : 1 flockfile  (in libsystem_c.dylib) + 44  [0x187f5c20c]
+        + ! :   1 DYLD-STUB$$__error  (in libsystem_c.dylib) + 12  [0x187fc4f98]
+        + ! 2 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        + ! : 2 __sfvwrite  (in libsystem_c.dylib) + 380  [0x187f50d58]
+        + ! :   2 _platform_memmove  (in libsystem_platform.dylib) + 0,428  [0x1880c7360,0x1880c750c]
+        + ! 1 fwrite  (in libsystem_c.dylib) + 92  [0x187f6c384]
+        + 9 pg_printf  (in pg-pgo) + 96  [0x100db11c8]
+        + ! 4 dopr  (in pg-pgo) + 64  [0x100daeb44]
+        + ! : 2 DYLD-STUB$$__error  (in pg-pgo) + 4  [0x100db12a8]
+        + ! : 2 __error  (in libsystem_kernel.dylib) + 0,4  [0x18807a618,0x18807a61c]
+        + ! 2 dopr  (in pg-pgo) + 1024  [0x100daef04]
+        + ! : 1 DYLD-STUB$$strlen  (in pg-pgo) + 4  [0x100db1518]
+        + ! : 1 _platform_strlen  (in libsystem_platform.dylib) + 56  [0x1880c4af8]
+        + ! 2 dopr  (in pg-pgo) + 1088  [0x100daef44]
+        + ! : 1 DYLD-STUB$$memmove  (in pg-pgo) + 4  [0x100db13e0]
+        + ! : 1 _platform_memmove  (in libsystem_platform.dylib) + 428  [0x1880c750c]
+        + ! 1 dopr  (in pg-pgo) + 4216  [0x100dafb7c]
+        + 1 dopr  (in pg-pgo) + 4252  [0x100dafba0]
+        21 main  (in pg-pgo) + 1920  [0x100da8690]
+        + 20 heap_desc  (in pg-pgo) + 60  [0x100da512c]
+        + ! 17 appendStringInfo  (in pg-pgo) + 124  [0x100dad7ac]
+        + ! : 9 dopr  (in pg-pgo) + 324,784,...  [0x100daec48,0x100daee14,...]
+        + ! : 7 dopr  (in pg-pgo) + 132  [0x100daeb88]
+        + ! : | 7 strchrnul  (in libsystem_c.dylib) + 248,168,...  [0x187fb2de4,0x187fb2d94,...]
+        + ! : 1 dopr  (in pg-pgo) + 200  [0x100daebcc]
+        + ! :   1 _platform_memmove  (in libsystem_platform.dylib) + 460  [0x1880c752c]
+        + ! 1 appendStringInfo  (in pg-pgo) + 36  [0x100dad754]
+        + ! : 1 __error  (in libsystem_kernel.dylib) + 20  [0x18807a62c]
+        + ! 1 appendStringInfo  (in pg-pgo) + 48  [0x100dad760]
+        + ! : 1 __error  (in libsystem_kernel.dylib) + 24  [0x18807a630]
+        + ! 1 dopr  (in pg-pgo) + 4252  [0x100dafba0]
+        + 1 xact_desc  (in pg-pgo) + 628  [0x100da726c]
+        +   1 strftime_l  (in libsystem_c.dylib) + 84  [0x187f6aeb0]
+        +     1 tzsetwall_basic  (in libsystem_c.dylib) + 76  [0x187f531f4]
+        +       1 notify_check_tz  (in libsystem_c.dylib) + 44  [0x187f533c0]
+        +         1 notify_check  (in libsystem_notify.dylib) + 264  [0x18c500484]
+        21 main  (in pg-pgo) + 2132  [0x100da8764]
+        + 13 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x187edb484]
+        + ! 13 mach_absolute_time  (in libsystem_kernel.dylib) + 108,16,...  [0x18807a10c,0x18807a0b0,...]
+        + 6 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x187edb1cc]
+        + ! 5 __bzero  (in libsystem_platform.dylib) + 0  [0x1880c7030]
+        + ! 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x1880c711c]
+        + 1 _free  (in libsystem_malloc.dylib) + 12  [0x187eeac58]
+        + 1 _xzm_free  (in libsystem_malloc.dylib) + 28  [0x187edb088]
+        18 main  (in pg-pgo) + 1936  [0x100da86a0]
+        + 12 pg_printf  (in pg-pgo) + 128  [0x100db11e8]
+        + ! 4 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        + ! : 4 fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        + ! :   4 __sfvwrite  (in libsystem_c.dylib) + 48,60,...  [0x187f50c0c,0x187f50c18,...]
+        + ! 4 fwrite  (in libsystem_c.dylib) + 356  [0x187f6c48c]
+        + ! : 3 funlockfile  (in libsystem_c.dylib) + 40  [0x187f5c3b4]
+        + ! : | 1 _pthread_mutex_firstfit_unlock_slow  (in libsystem_pthread.dylib) + 176  [0x1880b8b68]
+        + ! : | 1 _pthread_mutex_unlock_init_slow  (in libsystem_pthread.dylib) + 20  [0x1880b8a28]
+        + ! : | 1 pthread_mutex_unlock  (in libsystem_pthread.dylib) + 12  [0x1880b8950]
+        + ! : 1 funlockfile  (in libsystem_c.dylib) + 8  [0x187f5c394]
+        + ! 3 fwrite  (in libsystem_c.dylib) + 164  [0x187f6c3cc]
+        + ! : 2 _pthread_mutex_lock_init_slow  (in libsystem_pthread.dylib) + 116  [0x1880b8578]
+        + ! : 1 flockfile  (in libsystem_c.dylib) + 40  [0x187f5c208]
+        + ! :   1 _pthread_mutex_firstfit_lock_slow  (in libsystem_pthread.dylib) + 144  [0x1880b8898]
+        + ! 1 fwrite  (in libsystem_c.dylib) + 228  [0x187f6c40c]
+        + 6 pg_printf  (in pg-pgo) + 96  [0x100db11c8]
+        +   3 dopr  (in pg-pgo) + 1088  [0x100daef44]
+        +   : 2 _platform_memmove  (in libsystem_platform.dylib) + 0,428  [0x1880c7360,0x1880c750c]
+        +   : 1 DYLD-STUB$$memmove  (in pg-pgo) + 4  [0x100db13e0]
+        +   1 dopr  (in pg-pgo) + 64  [0x100daeb44]
+        +   : 1 DYLD-STUB$$__error  (in pg-pgo) + 4  [0x100db12a8]
+        +   1 dopr  (in pg-pgo) + 1024  [0x100daef04]
+        +   : 1 _platform_strlen  (in libsystem_platform.dylib) + 80  [0x1880c4b10]
+        +   1 dopr  (in pg-pgo) + 1012  [0x100daeef8]
+        5 main  (in pg-pgo) + 1880  [0x100da8668]
+        + 3 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,136,...  [0x187eda144,0x187eda15c,...]
+        + 1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 64  [0x187eea078]
+        + 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 420  [0x187ee0078]
+        3 main  (in pg-pgo) + 1900,2040,...  [0x100da867c,0x100da8708,...]
+        2 XLogReadRecord  (in pg-pgo) + 1608  [0x100dab4ac]
+        1 heap_desc  (in pg-pgo) + 64  [0x100da5130]
+        1 main  (in pg-pgo) + 1856  [0x100da8650]
+          1 heap_identify  (in pg-pgo) + 20  [0x100da59f4]
+
+Total number in stack (recursive counted multiple, when >=5):
+        17       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x1880c7360]
+        8       dopr  (in pg-pgo) + 0  [0x100daeb04]
+        7       fwrite  (in libsystem_c.dylib) + 300  [0x187f6c454]
+        7       strchrnul  (in libsystem_c.dylib) + 0  [0x187fb2cec]
+        6       DYLD-STUB$$__error  (in libsystem_c.dylib) + 0  [0x187fc4f8c]
+        6       DYLD-STUB$$memmove  (in pg-pgo) + 0  [0x100db13dc]
+        6       __sfvwrite  (in libsystem_c.dylib) + 0  [0x187f50bdc]
+
+Sort by top of stack, same collapsed (when >= 5):
+        dopr  (in pg-pgo)        97
+        pread  (in libsystem_kernel.dylib)        73
+        XLogReadRecord  (in pg-pgo)        69
+        _platform_memmove  (in libsystem_platform.dylib)        43
+        strchrnul  (in libsystem_c.dylib)        40
+        mach_absolute_time  (in libsystem_kernel.dylib)        13
+        __sfvwrite  (in libsystem_c.dylib)        10
+        DYLD-STUB$$memmove  (in pg-pgo)        7
+        DYLD-STUB$$__error  (in libsystem_c.dylib)        6
+        DYLD-STUB$$strchrnul  (in pg-pgo)        5
+        __bzero  (in libsystem_platform.dylib)        5
+        _platform_memset  (in libsystem_platform.dylib)        5
+        _pthread_mutex_firstfit_unlock_slow  (in libsystem_pthread.dylib)        5
+        _pthread_mutex_lock_init_slow  (in libsystem_pthread.dylib)        5
+
+Binary Images:
+       0x100da4000 -        0x100db4edb +pg-pgo (0) <BF8627B2-678A-3D75-AE02-97D63A39DB1A> /Users/*/pg-pgo
+       0x187c58000 -        0x187caab4b  libobjc.A.dylib (951.7) <FF1D8AE4-ABEF-35F1-A30A-1183B9CB414F> /usr/lib/libobjc.A.dylib
+       0x187cab000 -        0x187cdfd07  libdyld.dylib (1378) <B147D877-D0C2-388F-B38D-D3132E39905F> /usr/lib/system/libdyld.dylib
+       0x187ce0000 -        0x187d86217  dyld (1.0.0 - 1378) <A237EF81-B68B-37BA-A165-92C965529534> /usr/lib/dyld
+       0x187d87000 -        0x187d8a228  libsystem_blocks.dylib (96) <CC947089-488D-316B-A9C7-46DEC0F73145> /usr/lib/system/libsystem_blocks.dylib
+       0x187d8b000 -        0x187ddf55f  libxpc.dylib (3102.120.13) <C40FCAE8-7A17-3D82-87CB-3DA4802ADEF1> /usr/lib/system/libxpc.dylib
+       0x187de0000 -        0x187e009ff  libsystem_trace.dylib (1861.120.4) <D0FABAB3-5AE7-3F10-8C62-60CBF5D70850> /usr/lib/system/libsystem_trace.dylib
+       0x187e01000 -        0x187eaf5f7  libcorecrypto.dylib (1922.121.1) <A01A158D-6FE7-3B1C-A2C4-6BCB90D7314A> /usr/lib/system/libcorecrypto.dylib
+       0x187eb0000 -        0x187f001d7  libsystem_malloc.dylib (812.100.31) <5FAE4807-4D2B-3A95-A63A-DD96D3DA11B4> /usr/lib/system/libsystem_malloc.dylib
+       0x187f01000 -        0x187f4823f  libdispatch.dylib (1542.100.32) <F071EFE4-299F-3089-ACC4-0025B8FFB52A> /usr/lib/system/libdispatch.dylib
+       0x187f49000 -        0x187f4bffb  libsystem_featureflags.dylib (103) <71FCFFBD-85F8-3365-AFE0-BECEA4369122> /usr/lib/system/libsystem_featureflags.dylib
+       0x187f4c000 -        0x187fccd9f  libsystem_c.dylib (1752.120.2) <694B7881-1BF3-3D0F-8F19-B50AE4E8EF8A> /usr/lib/system/libsystem_c.dylib
+       0x187fcd000 -        0x18805dae7  libc++.1.dylib (2100.43) <5013C0F8-84A9-3B56-9FEB-C353816A750F> /usr/lib/libc++.1.dylib
+       0x18805e000 -        0x18807875f  libc++abi.dylib (2100.43) <E482D257-E5A0-3816-BD97-7B39342958DA> /usr/lib/libc++abi.dylib
+       0x188079000 -        0x1880b62af  libsystem_kernel.dylib (12377.121.6) <CC1CF985-BC65-3725-809F-4C1E36B8F4BA> /usr/lib/system/libsystem_kernel.dylib
+       0x1880b7000 -        0x1880c3b3b  libsystem_pthread.dylib (539.100.4) <4F33683C-18C8-39A1-800B-2E3BD43BCC13> /usr/lib/system/libsystem_pthread.dylib
+       0x1880c4000 -        0x1880cc963  libsystem_platform.dylib (375.120.2) <160FD864-8D15-36FC-9E97-9725388CFAFE> /usr/lib/system/libsystem_platform.dylib
+       0x1880cd000 -        0x1880fc6eb  libsystem_info.dylib (600) <3D62F2D9-F516-31BF-83C7-E203D872300B> /usr/lib/system/libsystem_info.dylib
+       0x18c094000 -        0x18c09de5f  libsystem_darwin.dylib (1752.120.2) <8858F025-745A-388E-9544-080781CC9A69> /usr/lib/system/libsystem_darwin.dylib
+       0x18c4ff000 -        0x18c5111b6  libsystem_notify.dylib (348.120.4) <64D76451-1E0C-369B-A631-54DA3140E083> /usr/lib/system/libsystem_notify.dylib
+       0x18e7cc000 -        0x18e7e6f7b  libsystem_networkextension.dylib (2226.121.1) <0331EE20-A1FB-3C0D-990A-F65939CFF505> /usr/lib/system/libsystem_networkextension.dylib
+       0x18e869000 -        0x18e880fdf  libsystem_asl.dylib (406) <F40838DF-2F15-3F62-970F-DEE25706BF1B> /usr/lib/system/libsystem_asl.dylib
+       0x190427000 -        0x19042f387  libsystem_symptoms.dylib (2169.120.7) <F5029F5C-1BF3-31C7-892E-BC8606AC829E> /usr/lib/system/libsystem_symptoms.dylib
+       0x1946cb000 -        0x194703257  libsystem_containermanager.dylib (725.120.2) <518BE44D-AA31-31E6-B44B-A37AD5E47040> /usr/lib/system/libsystem_containermanager.dylib
+       0x195adc000 -        0x195ae05d7  libsystem_configuration.dylib (1405.120.5) <0F7BBC1C-3D50-3E59-A31F-E4672A80BCEB> /usr/lib/system/libsystem_configuration.dylib
+       0x195ae1000 -        0x195ae78cf  libsystem_sandbox.dylib (2680.120.12) <EC3A75EA-44C0-3A0B-9BF7-71C117B0A9C6> /usr/lib/system/libsystem_sandbox.dylib
+       0x19713b000 -        0x19713e1fb  libquarantine.dylib (196.120.2) <5849009B-ACA3-3796-94C4-BBDF8D300EBA> /usr/lib/system/libquarantine.dylib
+       0x1978da000 -        0x1978e0d03  libsystem_coreservices.dylib (191.4.5) <9576143B-C303-35A3-BA63-1FD06EDA2BB1> /usr/lib/system/libsystem_coreservices.dylib
+       0x197e65000 -        0x197ea2a77  libsystem_m.dylib (3312.100.1) <A7E0863C-101A-31A0-922B-ED9B02626151> /usr/lib/system/libsystem_m.dylib
+       0x197ea4000 -        0x197ea7527  libmacho.dylib (1378) <755441B4-C034-3E3A-8E3C-F424FBB28261> /usr/lib/system/libmacho.dylib
+       0x197ec1000 -        0x197ece3a7  libcommonCrypto.dylib (600035) <CE357BB1-2D49-37CC-9FFE-D093936B1475> /usr/lib/system/libcommonCrypto.dylib
+       0x197ecf000 -        0x197ed8ca3  libunwind.dylib (2100.2) <FC8F0C4E-6FB0-3E27-ABEF-B0FA720CD5E4> /usr/lib/system/libunwind.dylib
+       0x197ee1000 -        0x197eeb7ff  libcopyfile.dylib (240) <8ACFAC7A-88E9-3EF4-853F-A9140FF110E5> /usr/lib/system/libcopyfile.dylib
+       0x197eec000 -        0x197eef987  libcompiler_rt.dylib (103.3) <AA79151F-C19D-3C7C-92F8-B10F04D82C1C> /usr/lib/system/libcompiler_rt.dylib
+       0x197ef0000 -        0x197ef478b  libsystem_collections.dylib (1752.120.2) <72DB5BE7-EF78-37D0-8AAD-53E37CFE4287> /usr/lib/system/libsystem_collections.dylib
+       0x197ef5000 -        0x197ef84cf  libsystem_secinit.dylib (168.100.7) <E525C566-CDA4-3D99-B12B-1615FD54A1F3> /usr/lib/system/libsystem_secinit.dylib
+       0x197ef9000 -        0x197efbbf7  libremovefile.dylib (85.100.6) <635E661D-80A7-340D-A165-3F7D318FDFC9> /usr/lib/system/libremovefile.dylib
+       0x197efc000 -        0x197efcf27  libkeymgr.dylib (31) <8C08891A-DF1C-3DCC-AB64-4742FD6BE9BA> /usr/lib/system/libkeymgr.dylib
+       0x197efd000 -        0x197f05e37  libsystem_dnssd.dylib (2881.120.11) <6F45DF3F-233B-3BC3-BA8C-B43E7DA884BF> /usr/lib/system/libsystem_dnssd.dylib
+       0x197f06000 -        0x197f0b09b  libcache.dylib (95) <189B576E-6176-3F82-8FA4-5914B0BEAEE7> /usr/lib/system/libcache.dylib
+       0x197f0c000 -        0x197f0dce3  libSystem.B.dylib (1356) <D65E4112-C151-3FF8-BEB7-4841436012D6> /usr/lib/libSystem.B.dylib
+       0x28b143000 -        0x28b14a349  libRosetta.dylib (367.9) <8651ED4F-6506-3788-B56B-32EE414A85CA> /usr/lib/libRosetta.dylib
+       0x28cd60000 -        0x28cd63a4b  libsystem_darwindirectory.dylib (122) <CF277A2C-C818-3F16-8B3F-3C7B39FCD164> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28cd64000 -        0x28cd6d5d3  libsystem_eligibility.dylib (319.121.1) <DDAC0531-0262-3DDC-8EC8-80EB9438847A> /usr/lib/system/libsystem_eligibility.dylib
+       0x28cd6e000 -        0x28cd7588b  libsystem_sanitizers.dylib (26.1) <44C4234F-8B2D-38D3-A774-B4B3C75AF3A7> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28cd76000 -        0x28cd76bb7  libsystem_trial.dylib (474.2.18.2) <68C583BA-AFF5-3916-86AE-6E38BFEF98D6> /usr/lib/system/libsystem_trial.dylib

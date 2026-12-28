@@ -1,0 +1,5 @@
+namespace bwaldump
+
+priv fn record_crc(raw: [u8]) -> u32 {
+    std.hash.crc32c_from(std.hash.crc32c(raw[HEADER..]), raw[..20])
+}

@@ -1,0 +1,8 @@
+.deps/
+fixtures/
+/bwaldump
+/bwaldump.dSYM/
+/rust/target/
+/task_plan.md
+/results/build.log
+/go/gwaldump

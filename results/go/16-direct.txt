@@ -1,0 +1,25 @@
+Benchmark 1: Go (30 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      5.1 ms  ±     0.3 ms       4.6 ms  …     6.0 ms
+  Memory         4.5 MiB ±     0.1 MiB      4.3 MiB …     4.6 MiB
+ 
+Benchmark 2: Go PGO (30 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      4.8 ms  ±     0.1 ms       4.6 ms  …     5.0 ms            -6.6%
+  Memory         4.5 MiB ±     0.1 MiB      4.4 MiB …     4.7 MiB           -0.1%
+ 
+Benchmark 3: Blood ARM CRC PGO (30 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      5.3 ms  ±     0.1 ms       5.1 ms  …     5.5 ms            +3.8%
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB          -59.3%  (2.5x less)
+ 
+Benchmark 4: Rust (30 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      5.4 ms  ±     0.2 ms       5.2 ms  …     6.1 ms            +5.7%
+  Memory         1.7 MiB ±     0.0 MiB      1.7 MiB …     1.7 MiB          -61.7%  (2.6x less)
+ 
+Benchmark 5: PostgreSQL PGO (30 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     10.4 ms  ±     0.2 ms       9.9 ms  …    10.7 ms          +102.5%  (2.0x slower)
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB          -59.6%  (2.5x less)
+ 

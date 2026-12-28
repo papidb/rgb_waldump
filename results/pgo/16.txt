@@ -1,0 +1,50 @@
+Benchmark 1: bwaldump 64 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      7.2 ms  ±     0.1 ms       7.1 ms  …     7.3 ms
+  Memory         1.9 MiB ±     0.0 MiB      1.9 MiB …     1.9 MiB
+ 
+Benchmark 2: Blood CPU + LTO (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      7.0 ms  ±     0.1 ms       6.9 ms  …     7.3 ms            -2.9%
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB           -1.7%
+ 
+Benchmark 3: Blood CPU + LTO + PGO (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      6.6 ms  ±     0.1 ms       6.5 ms  …     6.9 ms            -8.5%
+  Memory         1.9 MiB ±     0.0 MiB      1.9 MiB …     1.9 MiB           -0.8%
+ 
+Benchmark 4: rwaldump 64 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      5.4 ms  ±     0.1 ms       5.3 ms  …     5.5 ms           -25.2%
+  Memory         1.7 MiB ±     0.0 MiB      1.7 MiB …     1.7 MiB           -7.5%
+ 
+Benchmark 5: Rust CPU + LTO + PGO (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      5.6 ms  ±     0.1 ms       5.5 ms  …     5.9 ms           -22.1%
+  Memory         1.7 MiB ±     0.0 MiB      1.7 MiB …     1.7 MiB           -8.3%
+ 
+Benchmark 6: Blood PGO 8 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      7.7 ms  ±     0.1 ms       7.6 ms  …     7.9 ms            +6.3%
+  Memory         1.7 MiB ±     0.0 MiB      1.7 MiB …     1.7 MiB          -11.7%
+ 
+Benchmark 7: Rust PGO 8 KiB (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time      6.7 ms  ±     0.1 ms       6.7 ms  …     6.9 ms            -6.5%
+  Memory         1.5 MiB ±     0.0 MiB      1.5 MiB …     1.5 MiB          -17.5%
+ 
+Benchmark 8: pg_waldump PGO raw (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     10.2 ms  ±     0.3 ms       9.9 ms  …    10.7 ms           +41.9%  (1.4x slower)
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB           -2.5%
+ 
+Benchmark 9: pg_waldump native raw (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     11.2 ms  ±     0.4 ms      10.7 ms  …    11.8 ms           +55.4%  (1.6x slower)
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB           -3.3%
+ 
+Benchmark 10: pg_waldump PGO + normalize (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     22.8 ms  ±     0.2 ms      22.5 ms  …    23.1 ms          +215.2%  (3.2x slower)
+  Memory         4.7 MiB ±     0.0 MiB      4.6 MiB …     4.7 MiB         +148.5%  (2.5x more)
+ 

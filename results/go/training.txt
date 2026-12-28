@@ -1,0 +1,124 @@
+Blood BLOOD_CPU=apple-m4 --release --opt 3 --lto full --symbols; --pgo generate then use
+Rust -C target-cpu=native; -C profile-generate then profile-use; vp-counters-per-site=32 during training
+Training on ./fixtures/run.o5h9oT
+ok: built bwaldump.main -> ./.deps/tuned/blood-native
+ok: built bwaldump.main -> ./.deps/tuned/training.MCrgK1/blood-gen
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 407
+Maximum function count: 1307904
+Maximum internal block count: 12050432
+Total number of blocks: 4116
+Total count: 23546544
+warning: pgo: 0 stale fn(s) [llvm discard bound: up to 0 count], 215 live fn(s) unprofiled across 24/36 unit(s) (coverage: provenance unknown)
+  re-collect with --pgo=generate, merge with the compiler's matching llvm-profdata (e.g. `xcrun llvm-profdata` for Apple clang on macOS), and pass --pgo=use
+ok: built bwaldump.main -> ./.deps/tuned/blood-pgo
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crc32c v0.6.9
+   Compiling rwaldump v0.1.0 (./rust)
+    Finished `release` profile [optimized] target(s) in 2.11s
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 37
+Maximum function count: 529366
+Maximum internal block count: 12050432
+Total number of blocks: 611
+Total count: 15800121
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crc32c v0.6.9
+   Compiling rwaldump v0.1.0 (./rust)
+    Finished `release` profile [optimized] target(s) in 2.00s
+a19e683a4f2c93589f21485f7d62fca06c0d799cff3f02bccad4533648cb7e71  ./.deps/tuned/blood-native
+0 ARM CRC32C instructions
+cc5f08581d024bed7ea477156ea620f233c454ee993da1fa2f6ff2e7f9d828a8  ./.deps/tuned/blood-pgo
+0 ARM CRC32C instructions
+3bcd560e98a3cc1df26abdfc11fd64324d7ed1792b0f21b12a608763bc19968c  ./.deps/tuned/rust-pgo
+108 ARM CRC32C instructions
+go version go1.27.3 darwin/arm64
+GOARM64=v8.7,crypto CGO_ENABLED=0; training on ./fixtures/run.o5h9oT (500 passes)
+ok  	gwaldump	0.709s
+PASS
+ok  	gwaldump	4.347s
+File: go-train.test
+Type: cpu
+Time: 2026-12-28 06:17:11 WAT
+Duration: 3.63s, Total samples = 3.33s (91.62%)
+Showing nodes accounting for 3.30s, 99.10% of 3.33s total
+Dropped 30 nodes (cum <= 0.02s)
+Showing top 12 nodes out of 33
+      flat  flat%   sum%        cum   cum%
+     3.27s 98.20% 98.20%      3.27s 98.20%  syscall.rawsyscalln
+     0.02s   0.6% 98.80%      0.02s   0.6%  runtime.kevent
+     0.01s   0.3% 99.10%      0.02s   0.6%  gwaldump.(*reader).page
+         0     0% 99.10%      3.29s 98.80%  gwaldump.(*reader).segment
+         0     0% 99.10%      3.29s 98.80%  gwaldump.TestTrain
+         0     0% 99.10%      3.29s 98.80%  gwaldump.run
+         0     0% 99.10%      0.02s   0.6%  internal/poll.(*FD).Close
+         0     0% 99.10%      1.82s 54.65%  internal/poll.(*FD).Read
+         0     0% 99.10%      1.42s 42.64%  internal/poll.(*FD).Write
+         0     0% 99.10%      0.02s   0.6%  internal/poll.(*FD).decref
+         0     0% 99.10%      0.02s   0.6%  internal/poll.(*FD).destroy
+         0     0% 99.10%      0.02s   0.6%  internal/poll.(*SysFile).destroy (inline)
+./.deps/tuned/gwaldump: go1.27.3
+	path	gwaldump
+	mod	gwaldump	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,httpservecontentmaxranges=1,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.7,crypto
+fff96b7802f9b96545211275826575cdb7a34e85813348a5ad159fe82db61346  ./.deps/tuned/gwaldump
+  crc32_arm64.s:19	0x10009c478		9ac85d29		CRC32CX R8, R9, R9		
+  crc32_arm64.s:20	0x10009c47c		9aca5d29		CRC32CX R10, R9, R9		
+  crc32_arm64.s:29	0x10009c490		9aca5d29		CRC32CX R10, R9, R9		
+  crc32_arm64.s:35	0x10009c49c		1aca5929		CRC32CW R10, R9, R9		
+  crc32_arm64.s:41	0x10009c4a8		1aca5529		CRC32CH R10, R9, R9		
+  crc32_arm64.s:47	0x10009c4b4		1aca5129		CRC32CB R10, R9, R9		
+./.deps/tuned/gwaldump-pgo: go1.27.3
+	path	gwaldump
+	mod	gwaldump	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-pgo=./.deps/tuned/go.pprof
+	build	CGO_ENABLED=0
+	build	DefaultGODEBUG=containermaxprocs=0,cryptocustomrand=1,decoratemappings=0,httpservecontentmaxranges=1,tlssecpmlkem=0,tlssha1=1,tracebacklabels=0,updatemaxprocs=0,urlstrictcolons=0,x509sha256skid=0,x509sslcertoverrideplatform=0
+	build	GOARCH=arm64
+	build	GOARM64=v8.7,crypto
+	build	GOOS=darwin
+23fbaed683bb3f97b7df4dc04f77f3760397cded7cce956e0b9520f460457d84  ./.deps/tuned/gwaldump-pgo
+  crc32_arm64.s:19	0x10009c478		9ac85d29		CRC32CX R8, R9, R9		
+  crc32_arm64.s:20	0x10009c47c		9aca5d29		CRC32CX R10, R9, R9		
+  crc32_arm64.s:29	0x10009c490		9aca5d29		CRC32CX R10, R9, R9		
+  crc32_arm64.s:35	0x10009c49c		1aca5929		CRC32CW R10, R9, R9		
+  crc32_arm64.s:41	0x10009c4a8		1aca5529		CRC32CH R10, R9, R9		
+  crc32_arm64.s:47	0x10009c4b4		1aca5129		CRC32CB R10, R9, R9		
+ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+ok: built bwaldump.main -> ./.deps/tuned/blood-arm
+ok: built bwaldump.main -> ./.deps/arm-build.y6dxLU/gen
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 405
+Maximum function count: 1307904
+Maximum internal block count: 12050432
+Total number of blocks: 4089
+Total count: 25149060
+warning: pgo: 0 stale fn(s) [llvm discard bound: up to 0 count], 215 live fn(s) unprofiled across 24/36 unit(s) (coverage: provenance unknown)
+  re-collect with --pgo=generate, merge with the compiler's matching llvm-profdata (e.g. `xcrun llvm-profdata` for Apple clang on macOS), and pass --pgo=use
+ok: built bwaldump.main -> ./.deps/tuned/blood-arm-pgo
+e758b21984c3afc5aaf700d5f64e94164375807e6a3581dffe646ebe3f214351  ./.deps/tuned/blood-arm
+00000001000057ac	crc32cx	w11, w11, x13
+000000010000584c	crc32cw	w11, w11, w13
+0000000100005874	crc32ch	w11, w11, w13
+0000000100005888	crc32cb	w11, w11, w12
+0000000100005890	crc32cx	w11, w11, x12
+0000000100005894	crc32cx	w11, w11, x0
+000000010000589c	crc32cw	w11, w11, w12
+e28531ee98d8f483ca12367c6627a8bba245322d9d1410434c7334c52c14eecd  ./.deps/tuned/blood-arm-pgo
+000000010000493c	crc32cx	w9, w9, x11
+0000000100004968	crc32cw	w9, w9, w11
+0000000100004990	crc32ch	w9, w9, w11
+00000001000049a4	crc32cb	w9, w9, w10
+00000001000049ac	crc32cx	w9, w9, x10
+00000001000049b0	crc32cx	w9, w9, x12
+00000001000049b8	crc32cw	w9, w9, w10

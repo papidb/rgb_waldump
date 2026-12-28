@@ -1,0 +1,9 @@
+namespace bwaldump
+
+test "ARM CRC matches portable CRC for every tail length and an unaligned start" {
+    let data = b"_0123456789abcdefghijSKIPabcdefghijklmnopqrstuvwxyz0123456789"
+    for end in 25..(data.len() + 1) {
+        let raw = data[1..end]
+        assert record_crc(raw) == std.hash.crc32c_from(std.hash.crc32c(raw[HEADER..]), raw[..20])
+    }
+}

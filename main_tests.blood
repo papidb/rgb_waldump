@@ -1,0 +1,38 @@
+namespace bwaldump
+
+test "LSNs preserve both halves and pad the low word" {
+    assert lsn(0xAB00000001) == "AB/00000001"
+    assert lsn(std.u64.MAX) == "FFFFFFFF/FFFFFFFF"
+}
+
+test "a short header fails before any field load" {
+    let s = Scan {}
+    let b = std.bytes.Bytes.new()
+    let result = try scan(b"\x18", 0, false, mut s, mut b)
+    assert result.is_err()
+}
+
+test "decode a PostgreSQL 18.6 switch with no payload" {
+    let raw = std.enc.hex_decode_vec("1800000000000000b0283a030000000040000000f9ffb778")?
+    let r = decode(raw, 0x033A28D8)?
+    assert r.length == 24
+    assert r.xid == 0
+    assert r.prev == 0x033A28B0
+    assert r.info == 0x40
+    assert r.rmgr == 0
+    assert r.crc == 0x78B7FFF9
+    assert record_line(0x033A28D8, r, "") == "lsn=0/033A28D8 prev=0/033A28B0 xid=0 rmgr=XLOG len=24\n"
+}
+
+test "custom manager names and unsigned transaction IDs match pg_waldump" {
+    let r = Record { length: 64, xid: 4294967295, prev: 0xFFFFFFFF, info: 0, rmgr: 128, crc: 0 }
+    assert record_line(0x100000028, r, "") == "lsn=1/00000028 prev=0/FFFFFFFF xid=4294967295 rmgr=custom128 len=64\n"
+}
+
+test "a valid CRC does not excuse a broken previous link" {
+    let raw = std.enc.hex_decode_vec("1800000000000000b0283a030000000040000000f9ffb778")?
+    let s = Scan { count: 1, previous: 0x033A2800 }
+    let result = try accept(raw, 0x033A28D8, mut s)
+    assert result.is_err()
+    assert s.count == 1
+}

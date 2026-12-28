@@ -1,0 +1,290 @@
+Analysis of sampling bwaldump (pid 59237) every 1 millisecond
+Process:         bwaldump [59237]
+Path:            /Users/USER/*/bwaldump
+Load Address:    0x104bbc000
+Identifier:      bwaldump
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  bash [51938]
+Target Type:     live task
+
+Date/Time:       2026-12-28 05:26:51.428 +0100
+Launch Time:     2026-12-28 05:26:51.400 +0100
+OS Version:      macOS 26.5.1 (25F80)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+    272 Thread_181436   DispatchQueue_1: com.apple.main-thread  (serial)
+      272 start  (in dyld) + 6992  [0x187cffe00]
+        272 main  (in bwaldump) + 80  [0x104bd82dc]
+          272 blood$bwaldump_bwaldump.main$4bd3c7569b5a58c916fa3c928b509989  (in bwaldump) + 2040  [0x104bc2a38]  main.blood:137
+            215 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 3924  [0x104bbfe94]  main.blood:106
+            + 91 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 248  [0x104bbccb8]  records.blood:71
+            + ! 74 blood$std.hash.crc32c_long$f867edd7112c2c3e8acb44171d458c06  (in bwaldump) + 1204,988,...  [0x104bd2c74,0x104bd2b9c,...]  hash.blood:2432
+            + ! 17 blood$std.hash.crc32c_long$f867edd7112c2c3e8acb44171d458c06  (in bwaldump) + 1804,1720,...  [0x104bd2ecc,0x104bd2e78,...]  hash.blood:2433
+            + 17 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8536  [0x104bbed18]  records.blood:89
+            + ! 10 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + ! : 3 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1484  [0x104bd660c]  str.blood:428
+            + ! : | 3 _platform_memmove  (in libsystem_platform.dylib) + 0,428,...  [0x1880c7360,0x1880c750c,...]
+            + ! : 2 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 828,880  [0x104bd637c,0x104bd63b0]  str.blood:426
+            + ! : 2 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1380  [0x104bd65a4]  str.blood:427
+            + ! : | 2 _platform_memmove  (in libsystem_platform.dylib) + 428,460  [0x1880c750c,0x1880c752c]
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 164  [0x104bd60e4]  str.blood:426
+            + ! : | 1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x187cc839c]
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 912  [0x104bd63d0]  str.blood:426
+            + ! : | 1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x187cc839c]
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1588  [0x104bd6674]  str.blood:429
+            + ! 4 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 108  [0x104bdda8c]  str.blood:530
+            + ! : 1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 972  [0x104bcbacc]  buf.blood:0
+            + ! : 1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 36  [0x104bcb724]  buf.blood:1841
+            + ! : | 1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x187cc839c]
+            + ! : 1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 36  [0x104bcb724]  buf.blood:1841
+            + ! : 1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 720  [0x104bcb9d0]  buf.blood:1878
+            + ! 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1656  [0x104bd66b8]  str.blood:0
+            + ! 1 blood$std.rt.str_push_bytes$d917771947040b2e669e04f9794d8f54  (in bwaldump) + 8  [0x104bd6b08]  str.blood:496
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 20  [0x104bcaa54]  str.blood:540
+            + 8 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 3584  [0x104bbd9c0]  records.blood:79
+            + ! 5 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 896,1052,...  [0x104bd4dc0,0x104bd4e5c,...]  fmt.blood:145
+            + ! 2 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 884  [0x104bd4db4]  fmt.blood:143
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1276  [0x104bd4f3c]  fmt.blood:0
+            + !   1 blood$std.rt.str_push_bytes$d917771947040b2e669e04f9794d8f54  (in bwaldump) + 20  [0x104bd6b14]  str.blood:498
+            + 8 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 3720,1828,...  [0x104bbda48,0x104bbd2e4,...]  records.blood:79
+            + 8 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6780  [0x104bbe63c]  records.blood:89
+            + ! 2 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 68  [0x104bc2074]  main.blood:10
+            + ! : 2 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 44  [0x104bd476c]  ops.blood:328
+            + ! 2 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 480  [0x104bc2210]  main.blood:12
+            + ! : 2 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 152,200  [0x104bcaad8,0x104bcab08]  str.blood:544
+            + ! 2 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 140,196  [0x104bc20bc,0x104bc20f4]  main.blood:12
+            + ! 1 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 184  [0x104bc20e8]  main.blood:12
+            + ! : 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 12  [0x104bcaa4c]  str.blood:540
+            + ! 1 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 436  [0x104bc21e4]  main.blood:12
+            + !   1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 156  [0x104bcaadc]  str.blood:544
+            + 8 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 7932  [0x104bbeabc]  records.blood:89
+            + ! 4 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1276  [0x104bd4f3c]  fmt.blood:0
+            + ! : 2 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + ! : | 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 956  [0x104bd63fc]  str.blood:426
+            + ! : | 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1380  [0x104bd65a4]  str.blood:427
+            + ! : |   1 _platform_memmove  (in libsystem_platform.dylib) + 0  [0x1880c7360]
+            + ! : 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 28  [0x104bdda3c]  str.blood:518
+            + ! : 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 108  [0x104bdda8c]  str.blood:530
+            + ! :   1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 28  [0x104bcb71c]  buf.blood:1841
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 36  [0x104bd4a64]  fmt.blood:127
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 532  [0x104bd4c54]  fmt.blood:138
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 860  [0x104bd4d9c]  fmt.blood:143
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1088  [0x104bd4e80]  fmt.blood:145
+            + 7 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 4452  [0x104bbdd24]  records.blood:81
+            + ! 6 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + ! : 3 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 360  [0x104bd61a8]  str.blood:425
+            + ! : | 2 blood$std.rt.str_join_word$e9d009a6ada9459e9681f8b86e442562  (in bwaldump) + 116  [0x104bd67f4]  str.blood:405
+            + ! : | 1 blood$std.rt.str_join_word$e9d009a6ada9459e9681f8b86e442562  (in bwaldump) + 0  [0x104bd6780]  str.blood:402
+            + ! : 2 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 332,440  [0x104bd618c,0x104bd61f8]  str.blood:425
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 36  [0x104bd6064]  str.blood:0
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 80  [0x104bdda70]  str.blood:525
+            + 6 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8780  [0x104bbee0c]  records.blood:81
+            + ! 5 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 256  [0x104bddb20]  str.blood:521
+            + ! : 2 blood$std.rt.str_copy_bytes_heap$0f6282ce855d1bf0602ac03c580c06c2  (in bwaldump) + 1276  [0x104bd7f78]  str.blood:559
+            + ! : | 2 _platform_memmove  (in libsystem_platform.dylib) + 428,460  [0x1880c750c,0x1880c752c]
+            + ! : 1 blood$std.rt.str_copy_bytes_heap$0f6282ce855d1bf0602ac03c580c06c2  (in bwaldump) + 8  [0x104bd7a84]  str.blood:555
+            + ! : 1 blood$std.rt.str_copy_bytes_heap$0f6282ce855d1bf0602ac03c580c06c2  (in bwaldump) + 304  [0x104bd7bac]  str.blood:558
+            + ! : | 1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x187cc839c]
+            + ! : 1 blood$std.rt.str_copy_bytes_heap$0f6282ce855d1bf0602ac03c580c06c2  (in bwaldump) + 356  [0x104bd7be0]  str.blood:558
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:0
+            + 6 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6976  [0x104bbe700]  records.blood:89
+            + ! 4 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 68  [0x104bc2074]  main.blood:10
+            + ! : 1 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 4  [0x104bd4744]  ops.blood:326
+            + ! : 1 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 148  [0x104bd47d4]  ops.blood:334
+            + ! : 1 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 216  [0x104bd4818]  ops.blood:337
+            + ! : 1 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 524  [0x104bd494c]  ops.blood:343
+            + ! 1 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 436  [0x104bc21e4]  main.blood:12
+            + ! : 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 28  [0x104bcaa5c]  str.blood:540
+            + ! 1 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 480  [0x104bc2210]  main.blood:12
+            + !   1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 152  [0x104bcaad8]  str.blood:544
+            + 6 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8420  [0x104bbeca4]  records.blood:89
+            + ! 5 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + ! : 2 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 48  [0x104bd6070]  str.blood:0
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 468  [0x104bd6214]  str.blood:426
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1452  [0x104bd65ec]  str.blood:427
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1584  [0x104bd6670]  str.blood:429
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:0
+            + 5 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 260  [0x104bbccc4]  records.blood:71
+            + ! 5 blood$std.hash.crc32c_from$2bada8d91a8a9abd05fb4a656d7d40d1  (in bwaldump) + 292,508,...  [0x104bd2624,0x104bd26fc,...]  hash.blood:2452
+            + 5 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 3496  [0x104bbd968]  records.blood:79
+            + ! 2 blood$std.rt.str_push_bytes$d917771947040b2e669e04f9794d8f54  (in bwaldump) + 8  [0x104bd6b08]  str.blood:496
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 204  [0x104bcab0c]  str.blood:0
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 84  [0x104bcaa94]  str.blood:542
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 152  [0x104bcaad8]  str.blood:544
+            + 4 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 3208  [0x104bbd848]  records.blood:79
+            + ! 3 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 156,152  [0x104bcaadc,0x104bcaad8]  str.blood:544
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 12  [0x104bcaa4c]  str.blood:540
+            + 4 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6172  [0x104bbe3dc]  records.blood:81
+            + ! 3 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 508  [0x104bd623c]  str.blood:426
+            + ! : | 1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x187cc839c]
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 500  [0x104bd6234]  str.blood:426
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1612  [0x104bd668c]  str.blood:429
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:0
+            + 4 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 4404,4424,...  [0x104bbdcf4,0x104bbdd08,...]  records.blood:81
+            + 4 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6620,7544,...  [0x104bbe59c,0x104bbe938,...]  records.blood:89
+            + 3 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 7460  [0x104bbe8e4]  records.blood:89
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 532  [0x104bd4c54]  fmt.blood:138
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 860  [0x104bd4d9c]  fmt.blood:143
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1116  [0x104bd4e9c]  fmt.blood:145
+            + 3 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8296  [0x104bbec28]  records.blood:89
+            + ! 2 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 880  [0x104bd63b0]  str.blood:426
+            + ! : 1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1380  [0x104bd65a4]  str.blood:427
+            + ! :   1 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x1880c7414]
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 108  [0x104bdda8c]  str.blood:530
+            + !   1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 28  [0x104bcb71c]  buf.blood:1841
+            + 2 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 44,224  [0x104bbcbec,0x104bbcca0]  records.blood:71
+            + 2 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 3552  [0x104bbd9a0]  records.blood:79
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 208  [0x104bcab10]  str.blood:542
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 152  [0x104bcaad8]  str.blood:544
+            + 2 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6684  [0x104bbe5dc]  records.blood:89
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 20  [0x104bd0f54]  str.blood:0
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 448  [0x104bd1100]  str.blood:233
+            + 2 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8100  [0x104bbeb64]  records.blood:89
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 152  [0x104bd0fd8]  str.blood:226
+            + ! : 1 _tlv_get_addr  (in libdyld.dylib) + 12  [0x187cc8394]
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 144  [0x104bd0fd0]  str.blood:226
+            + 2 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8364  [0x104bbec6c]  records.blood:89
+            + ! 2 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            + !   1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 60  [0x104bd607c]  str.blood:0
+            + !   1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 360  [0x104bd61a8]  str.blood:425
+            + !     1 blood$std.rt.str_join_word$e9d009a6ada9459e9681f8b86e442562  (in bwaldump) + 132  [0x104bd6804]  str.blood:405
+            + 2 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1204  [0x104bd4ef4]  fmt.blood:0
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6128  [0x104bbe3b0]  records.blood:81
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 156  [0x104bcaadc]  str.blood:544
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6268  [0x104bbe43c]  records.blood:81
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1100  [0x104bd4e8c]  fmt.blood:145
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6388  [0x104bbe4b4]  records.blood:81
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 128  [0x104bd0fc0]  str.blood:225
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 7364  [0x104bbe884]  records.blood:89
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 140  [0x104bcaacc]  str.blood:544
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8228  [0x104bbebe4]  records.blood:89
+            + ! 1 _platform_memmove  (in libsystem_platform.dylib) + 220  [0x1880c743c]
+            + 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 140  [0x104bddaac]  str.blood:525
+            27 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 1248  [0x104bbf420]  main.blood:103
+            + 27 blood$std.bytes.Bytes.read_at$2918022c5c7ff8b8afaa4f4e6b101ff1  (in bwaldump) + 300  [0x104bd202c]  bytes.blood:1660
+            +   27 pread  (in libsystem_kernel.dylib) + 8  [0x18807b650]
+            19 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 3720  [0x104bbfdc8]  main.blood:106
+            + 7 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 248  [0x104bbccb8]  records.blood:71
+            + ! 4 blood$std.hash.crc32c_long$f867edd7112c2c3e8acb44171d458c06  (in bwaldump) + 1204,876,...  [0x104bd2c74,0x104bd2b2c,...]  hash.blood:2432
+            + ! 3 blood$std.hash.crc32c_long$f867edd7112c2c3e8acb44171d458c06  (in bwaldump) + 1712,1768,...  [0x104bd2e70,0x104bd2ea8,...]  hash.blood:2433
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 3584  [0x104bbd9c0]  records.blood:79
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1088  [0x104bd4e80]  fmt.blood:145
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6388  [0x104bbe4b4]  records.blood:81
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 128  [0x104bd0fc0]  str.blood:225
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8780  [0x104bbee0c]  records.blood:81
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 256  [0x104bddb20]  str.blood:521
+            + !   1 blood$std.rt.str_copy_bytes_heap$0f6282ce855d1bf0602ac03c580c06c2  (in bwaldump) + 1276  [0x104bd7f78]  str.blood:559
+            + !     1 _platform_memmove  (in libsystem_platform.dylib) + 428  [0x1880c750c]
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6400  [0x104bbe4c0]  records.blood:82
+            + ! 1 __blood_drop_t_Str_ba7992b8bbece8fbe2a98561824a235a  (in bwaldump) + 0  [0x104bd80fc]
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6576  [0x104bbe570]  records.blood:86
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6780  [0x104bbe63c]  records.blood:89
+            + ! 1 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 112  [0x104bc20a0]  main.blood:11
+            + !   1 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 200  [0x104bd4808]  ops.blood:335
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 6976  [0x104bbe700]  records.blood:89
+            + ! 1 blood$bwaldump_bwaldump.lsn$777cd47527f1226d6eebe846c5af347e  (in bwaldump) + 68  [0x104bc2074]  main.blood:10
+            + !   1 blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump) + 132  [0x104bd47c4]  ops.blood:334
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 7364  [0x104bbe884]  records.blood:89
+            + ! 1 blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 172  [0x104bcaaec]  str.blood:545
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 7932  [0x104bbeabc]  records.blood:89
+            + ! 1 blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 1276  [0x104bd4f3c]  fmt.blood:0
+            + !   1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 108  [0x104bdda8c]  str.blood:530
+            + !     1 blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump) + 92  [0x104bcb75c]  buf.blood:1847
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8100  [0x104bbeb64]  records.blood:89
+            + ! 1 blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump) + 556  [0x104bd116c]  str.blood:0
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8364  [0x104bbec6c]  records.blood:89
+            + ! 1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:0
+            + 1 blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump) + 8536  [0x104bbed18]  records.blood:89
+            +   1 blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+            +     1 blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 1560  [0x104bd6658]  str.blood:429
+            6 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 6012  [0x104bc06bc]  main.blood:109
+            + 6 blood$std.write_stdio$e82b18ea2d0e09e819a94a46eb31f3ff  (in bwaldump) + 208  [0x104bd4590]  host.blood:302
+            +   6 blood$std.write_posix_all$2c95d49055ce5978d455b08fc35e7cb4  (in bwaldump) + 140  [0x104bd444c]  os.blood:225
+            +     6 write  (in libsystem_kernel.dylib) + 8  [0x18807d834]
+            3 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 104  [0x104bbefa8]  main.blood:93
+            + 3 blood$std.os.open$8ae549d55b5efa37807a830940438c33  (in bwaldump) + 472  [0x104bd2398]  os.blood:163
+            +   3 open  (in libsystem_kernel.dylib) + 64  [0x1880858f0]
+            +     3 __open  (in libsystem_kernel.dylib) + 8  [0x18807a694]
+            1 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 3636  [0x104bbfd74]  main.blood:106
+            + 1 DYLD-STUB$$memcpy  (in bwaldump) + 4  [0x104be3c70]
+            1 blood$bwaldump_bwaldump.dump_5e4c7c8e5453384e26bbbe6517f7a729196f87359$0cec5b6f60f5d6a255d2ea6a5bab55ec  (in bwaldump) + 4604  [0x104bc013c]  main.blood:106
+              1 _platform_memmove  (in libsystem_platform.dylib) + 204  [0x1880c742c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        8       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x1880c7360]
+        8       blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump) + 64  [0x104bdda60]  str.blood:523
+        8       blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump) + 0  [0x104bcaa40]  str.blood:544
+        6       _tlv_get_addr  (in libdyld.dylib) + 0  [0x187cc8388]
+        5       blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump) + 0  [0x104bd4a40]  fmt.blood:145
+        5       blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump) + 0  [0x104bd6040]  str.blood:426
+
+Sort by top of stack, same collapsed (when >= 5):
+        blood$std.hash.crc32c_long$f867edd7112c2c3e8acb44171d458c06  (in bwaldump)        98
+        pread  (in libsystem_kernel.dylib)        27
+        blood$bwaldump_bwaldump.accept$dff1b45853f03d256e08f20585db5572  (in bwaldump)        19
+        blood$std.rt.str_push_slow_place$1b074a23330149ab4e1bcf8ca9f25c8c  (in bwaldump)        19
+        blood$std.push_u64_large$404adbee1e434c9d088fd445c8dc834d  (in bwaldump)        18
+        blood$std.rt.str_join_alloc$68d3f29975fb40ac5ed80060b02eb917  (in bwaldump)        18
+        _platform_memmove  (in libsystem_platform.dylib)        12
+        blood$std.push_hex_u64_alpha$23e7b373fc3f920f5c27a3568e74b99b  (in bwaldump)        8
+        blood$std.rt.str_push_grow$3954e8ef6b4e1ca66baa4c2816ae681c  (in bwaldump)        7
+        _tlv_get_addr  (in libdyld.dylib)        6
+        blood$std.rt.buf_free_bytes$651ef464213c4dc5f4181db992a69024  (in bwaldump)        6
+        blood$std.rt.str_free_val$a33ad74bf3df0b1d99e95b1e8d6d1070  (in bwaldump)        6
+        write  (in libsystem_kernel.dylib)        6
+        blood$std.hash.crc32c_from$2bada8d91a8a9abd05fb4a656d7d40d1  (in bwaldump)        5
+
+Binary Images:
+       0x104bbc000 -        0x104bf09b7 +bwaldump (0) <7D66767C-6983-3F03-990A-969A34144ECA> /Users/*/bwaldump
+       0x187c58000 -        0x187caab4b  libobjc.A.dylib (951.7) <FF1D8AE4-ABEF-35F1-A30A-1183B9CB414F> /usr/lib/libobjc.A.dylib
+       0x187cab000 -        0x187cdfd07  libdyld.dylib (1378) <B147D877-D0C2-388F-B38D-D3132E39905F> /usr/lib/system/libdyld.dylib
+       0x187ce0000 -        0x187d86217  dyld (1.0.0 - 1378) <A237EF81-B68B-37BA-A165-92C965529534> /usr/lib/dyld
+       0x187d87000 -        0x187d8a228  libsystem_blocks.dylib (96) <CC947089-488D-316B-A9C7-46DEC0F73145> /usr/lib/system/libsystem_blocks.dylib
+       0x187d8b000 -        0x187ddf55f  libxpc.dylib (3102.120.13) <C40FCAE8-7A17-3D82-87CB-3DA4802ADEF1> /usr/lib/system/libxpc.dylib
+       0x187de0000 -        0x187e009ff  libsystem_trace.dylib (1861.120.4) <D0FABAB3-5AE7-3F10-8C62-60CBF5D70850> /usr/lib/system/libsystem_trace.dylib
+       0x187e01000 -        0x187eaf5f7  libcorecrypto.dylib (1922.121.1) <A01A158D-6FE7-3B1C-A2C4-6BCB90D7314A> /usr/lib/system/libcorecrypto.dylib
+       0x187eb0000 -        0x187f001d7  libsystem_malloc.dylib (812.100.31) <5FAE4807-4D2B-3A95-A63A-DD96D3DA11B4> /usr/lib/system/libsystem_malloc.dylib
+       0x187f01000 -        0x187f4823f  libdispatch.dylib (1542.100.32) <F071EFE4-299F-3089-ACC4-0025B8FFB52A> /usr/lib/system/libdispatch.dylib
+       0x187f49000 -        0x187f4bffb  libsystem_featureflags.dylib (103) <71FCFFBD-85F8-3365-AFE0-BECEA4369122> /usr/lib/system/libsystem_featureflags.dylib
+       0x187f4c000 -        0x187fccd9f  libsystem_c.dylib (1752.120.2) <694B7881-1BF3-3D0F-8F19-B50AE4E8EF8A> /usr/lib/system/libsystem_c.dylib
+       0x187fcd000 -        0x18805dae7  libc++.1.dylib (2100.43) <5013C0F8-84A9-3B56-9FEB-C353816A750F> /usr/lib/libc++.1.dylib
+       0x18805e000 -        0x18807875f  libc++abi.dylib (2100.43) <E482D257-E5A0-3816-BD97-7B39342958DA> /usr/lib/libc++abi.dylib
+       0x188079000 -        0x1880b62af  libsystem_kernel.dylib (12377.121.6) <CC1CF985-BC65-3725-809F-4C1E36B8F4BA> /usr/lib/system/libsystem_kernel.dylib
+       0x1880b7000 -        0x1880c3b3b  libsystem_pthread.dylib (539.100.4) <4F33683C-18C8-39A1-800B-2E3BD43BCC13> /usr/lib/system/libsystem_pthread.dylib
+       0x1880c4000 -        0x1880cc963  libsystem_platform.dylib (375.120.2) <160FD864-8D15-36FC-9E97-9725388CFAFE> /usr/lib/system/libsystem_platform.dylib
+       0x1880cd000 -        0x1880fc6eb  libsystem_info.dylib (600) <3D62F2D9-F516-31BF-83C7-E203D872300B> /usr/lib/system/libsystem_info.dylib
+       0x18c094000 -        0x18c09de5f  libsystem_darwin.dylib (1752.120.2) <8858F025-745A-388E-9544-080781CC9A69> /usr/lib/system/libsystem_darwin.dylib
+       0x18c4ff000 -        0x18c5111b6  libsystem_notify.dylib (348.120.4) <64D76451-1E0C-369B-A631-54DA3140E083> /usr/lib/system/libsystem_notify.dylib
+       0x18e7cc000 -        0x18e7e6f7b  libsystem_networkextension.dylib (2226.121.1) <0331EE20-A1FB-3C0D-990A-F65939CFF505> /usr/lib/system/libsystem_networkextension.dylib
+       0x18e869000 -        0x18e880fdf  libsystem_asl.dylib (406) <F40838DF-2F15-3F62-970F-DEE25706BF1B> /usr/lib/system/libsystem_asl.dylib
+       0x190427000 -        0x19042f387  libsystem_symptoms.dylib (2169.120.7) <F5029F5C-1BF3-31C7-892E-BC8606AC829E> /usr/lib/system/libsystem_symptoms.dylib
+       0x1946cb000 -        0x194703257  libsystem_containermanager.dylib (725.120.2) <518BE44D-AA31-31E6-B44B-A37AD5E47040> /usr/lib/system/libsystem_containermanager.dylib
+       0x195adc000 -        0x195ae05d7  libsystem_configuration.dylib (1405.120.5) <0F7BBC1C-3D50-3E59-A31F-E4672A80BCEB> /usr/lib/system/libsystem_configuration.dylib
+       0x195ae1000 -        0x195ae78cf  libsystem_sandbox.dylib (2680.120.12) <EC3A75EA-44C0-3A0B-9BF7-71C117B0A9C6> /usr/lib/system/libsystem_sandbox.dylib
+       0x19713b000 -        0x19713e1fb  libquarantine.dylib (196.120.2) <5849009B-ACA3-3796-94C4-BBDF8D300EBA> /usr/lib/system/libquarantine.dylib
+       0x1978da000 -        0x1978e0d03  libsystem_coreservices.dylib (191.4.5) <9576143B-C303-35A3-BA63-1FD06EDA2BB1> /usr/lib/system/libsystem_coreservices.dylib
+       0x197e65000 -        0x197ea2a77  libsystem_m.dylib (3312.100.1) <A7E0863C-101A-31A0-922B-ED9B02626151> /usr/lib/system/libsystem_m.dylib
+       0x197ea4000 -        0x197ea7527  libmacho.dylib (1378) <755441B4-C034-3E3A-8E3C-F424FBB28261> /usr/lib/system/libmacho.dylib
+       0x197ec1000 -        0x197ece3a7  libcommonCrypto.dylib (600035) <CE357BB1-2D49-37CC-9FFE-D093936B1475> /usr/lib/system/libcommonCrypto.dylib
+       0x197ecf000 -        0x197ed8ca3  libunwind.dylib (2100.2) <FC8F0C4E-6FB0-3E27-ABEF-B0FA720CD5E4> /usr/lib/system/libunwind.dylib
+       0x197ee1000 -        0x197eeb7ff  libcopyfile.dylib (240) <8ACFAC7A-88E9-3EF4-853F-A9140FF110E5> /usr/lib/system/libcopyfile.dylib
+       0x197eec000 -        0x197eef987  libcompiler_rt.dylib (103.3) <AA79151F-C19D-3C7C-92F8-B10F04D82C1C> /usr/lib/system/libcompiler_rt.dylib
+       0x197ef0000 -        0x197ef478b  libsystem_collections.dylib (1752.120.2) <72DB5BE7-EF78-37D0-8AAD-53E37CFE4287> /usr/lib/system/libsystem_collections.dylib
+       0x197ef5000 -        0x197ef84cf  libsystem_secinit.dylib (168.100.7) <E525C566-CDA4-3D99-B12B-1615FD54A1F3> /usr/lib/system/libsystem_secinit.dylib
+       0x197ef9000 -        0x197efbbf7  libremovefile.dylib (85.100.6) <635E661D-80A7-340D-A165-3F7D318FDFC9> /usr/lib/system/libremovefile.dylib
+       0x197efc000 -        0x197efcf27  libkeymgr.dylib (31) <8C08891A-DF1C-3DCC-AB64-4742FD6BE9BA> /usr/lib/system/libkeymgr.dylib
+       0x197efd000 -        0x197f05e37  libsystem_dnssd.dylib (2881.120.11) <6F45DF3F-233B-3BC3-BA8C-B43E7DA884BF> /usr/lib/system/libsystem_dnssd.dylib
+       0x197f06000 -        0x197f0b09b  libcache.dylib (95) <189B576E-6176-3F82-8FA4-5914B0BEAEE7> /usr/lib/system/libcache.dylib
+       0x197f0c000 -        0x197f0dce3  libSystem.B.dylib (1356) <D65E4112-C151-3FF8-BEB7-4841436012D6> /usr/lib/libSystem.B.dylib
+       0x28b143000 -        0x28b14a349  libRosetta.dylib (367.9) <8651ED4F-6506-3788-B56B-32EE414A85CA> /usr/lib/libRosetta.dylib
+       0x28cd60000 -        0x28cd63a4b  libsystem_darwindirectory.dylib (122) <CF277A2C-C818-3F16-8B3F-3C7B39FCD164> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28cd64000 -        0x28cd6d5d3  libsystem_eligibility.dylib (319.121.1) <DDAC0531-0262-3DDC-8EC8-80EB9438847A> /usr/lib/system/libsystem_eligibility.dylib
+       0x28cd6e000 -        0x28cd7588b  libsystem_sanitizers.dylib (26.1) <44C4234F-8B2D-38D3-A774-B4B3C75AF3A7> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28cd76000 -        0x28cd76bb7  libsystem_trial.dylib (474.2.18.2) <68C583BA-AFF5-3916-86AE-6E38BFEF98D6> /usr/lib/system/libsystem_trial.dylib

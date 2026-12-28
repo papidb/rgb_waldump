@@ -1,0 +1,6 @@
+pg-pgo 1 segment(s): 17226 matching records
+pg-native 1 segment(s): 17226 matching records
+pg-pgo 16 segment(s): 263423 matching records
+pg-native 16 segment(s): 263423 matching records
+pg-pgo 64 segment(s): 1049077 matching records
+pg-native 64 segment(s): 1049077 matching records

@@ -1,0 +1,146 @@
+namespace bwaldump
+
+priv const HEADER: u64 = 24
+
+// PostgreSQL 18 access/rmgrlist.h, in RmgrId order.
+priv const MANAGERS: [str; 22] = [
+    "XLOG", "Transaction", "Storage", "CLOG", "Database", "Tablespace",
+    "MultiXact", "RelMap", "Standby", "Heap2", "Heap", "Btree", "Hash",
+    "Gin", "Gist", "Sequence", "SPGist", "BRIN", "CommitTs",
+    "ReplicationOrigin", "Generic", "LogicalMessage",
+]
+
+priv struct Scan {
+    print_records: bool = false,
+    rows: str = "",
+    timeline: u32 = 0,
+    system: u64 = 0,
+    segment: u64 = 0,
+    previous: u64 = 0,
+    start: u64 = 0,
+    remaining: u64 = 0,
+    switched: bool = false,
+    count: u64 = 0,
+    crossed: u64 = 0,
+    split: u64 = 0,
+    across: u64 = 0,
+    multi: u64 = 0,
+}
+
+// XLogRecord (access/xlogrecord.h). Bytes 18 and 19 are padding covered by CRC.
+@derive(Copy)
+priv struct Record {
+    length: u32,
+    xid: u32,
+    prev: u64,
+    info: u8,
+    rmgr: u8,
+    crc: u32,
+}
+
+priv fn decode(raw: [u8], start: u64) -> Record fails { Error } {
+    let at = start % SEGMENT
+    if raw.len() < HEADER { fail Error { at, message: "truncated record header at ${lsn(start)}" } }
+    let r = Record {
+        length: std.bytes.load_u32_le(raw, 0),
+        xid: std.bytes.load_u32_le(raw, 4),
+        prev: std.bytes.load_u64_le(raw, 8),
+        info: raw[16],
+        rmgr: raw[17],
+        crc: std.bytes.load_u32_le(raw, 20),
+    }
+    if r.length.to_u64() != raw.len() { fail Error { at, message: "incorrect record length at ${lsn(start)}" } }
+    // ValidXLogRecord: data first, then the header up to (excluding) xl_crc.
+    let crc = std.hash.crc32c_from(std.hash.crc32c(raw[HEADER..]), raw[..20])
+    if crc != r.crc {
+        let stored = std.text.fmt_hex_u64_upper(r.crc.to_u64(), 8)
+        let computed = std.text.fmt_hex_u64_upper(crc.to_u64(), 8)
+        fail Error { at, message: "CRC32C mismatch at ${lsn(start)}: stored $stored, computed $computed" }
+    }
+    if r.rmgr.to_u64() >= MANAGERS.len() && r.rmgr < 128 { fail Error { at, message: "invalid resource manager ${r.rmgr} at ${lsn(start)}" } }
+    r
+}
+
+priv fn record_line(start: u64, r: Record, extra: str) -> str {
+    let name = if r.rmgr >= 128 { "custom${r.rmgr}" } else { MANAGERS[r.rmgr.to_u64()].clone() }
+    "lsn=${lsn(start)} prev=${lsn(r.prev)} xid=${r.xid} rmgr=$name len=${r.length}$extra\n"
+}
+
+priv fn accept(raw: [u8], start: u64, mut s: Scan) fails { Error } {
+    let r = decode(raw, start)?
+    if r.prev >= start || (s.count > 0 && r.prev != s.previous) {
+        fail Error { at: start % SEGMENT, message: "invalid previous LSN ${lsn(r.prev)} at ${lsn(start)}" }
+    }
+    let extra: str = ""
+    if r.rmgr == 10 {
+        let op = heap_op(r.info)
+        if !op.is_empty() {
+            let refs = heap_blocks(raw[HEADER..], r.info, start % SEGMENT)?
+            if s.print_records {
+                extra.push(" op=$op rel=${refs.relation} blk=${refs.block}")
+                if refs.old is .Some(old) { extra.push(" old_blk=$old") }
+            }
+        }
+    }
+    s.previous = start
+    s.count += 1
+    s.switched = r.rmgr == 0 && (r.info & 0xF0) == 0x40
+    if s.print_records { s.rows.push(record_line(start, r, extra)) }
+}
+
+// One validated 8 KiB page. Only accumulate fragments actually present;
+// an untrusted xl_tot_len never determines an allocation size.
+priv fn read_page(page: [u8], addr: u64, rem: u64, mut s: Scan, mut partial: std.bytes.Bytes) fails { Error } {
+    let at = addr % SEGMENT
+    let pos: u64 = if at == 0 { 40 } else { 24 }
+    if rem != s.remaining {
+        if s.count == 0 && s.remaining == 0 && at == 0 {
+            fail Error { at, message: "missing previous segment: starts with $rem continuation bytes" }
+        }
+        fail Error { at, message: "continuation length $rem at ${lsn(addr)}, expected ${s.remaining}" }
+    }
+    if rem != 0 {
+        let n = std.num.min(rem, PAGE - pos)
+        partial.push_bytes(page[pos..pos + n])
+        s.remaining -= n
+        if s.remaining != 0 { return }
+        let start = s.start
+        accept(partial.view_of(), start, mut s) catch {
+            Error { at: offset, message } => {
+                if start / SEGMENT != addr / SEGMENT {
+                    fail Error { at: 40, message: "continuation of earlier segment: $message" }
+                }
+                fail Error { at: offset, message }
+            }
+        }
+        partial.clear()
+        if start / SEGMENT != addr / SEGMENT { s.across += 1 }
+        if addr / PAGE > start / PAGE + 1 { s.multi += 1 }
+        pos += (n + 7) / 8 * 8
+    }
+    while pos < PAGE {
+        if s.switched {
+            for j in pos..PAGE {
+                if page[j] != 0 { fail Error { at: at + j, message: "data after XLOG_SWITCH" } }
+            }
+            return
+        }
+        // MAXALIGN leaves at least 8 bytes, even if the header itself splits.
+        let length = std.bytes.load_u32_le(page, pos).to_u64()
+        let start = addr + pos
+        if length < HEADER || length > MAX_RECORD.to_u64() {
+            fail Error { at: at + pos, message: "invalid record length $length at ${lsn(start)}" }
+        }
+        let available = PAGE - pos
+        if length > available {
+            partial.push_bytes(page[pos..])
+            s.start = start
+            s.remaining = length - available
+            s.crossed += 1
+            if available < HEADER { s.split += 1 }
+            return
+        }
+        accept(page[pos..pos + length], start, mut s)?
+        pos += (length + 7) / 8 * 8
+    }
+}

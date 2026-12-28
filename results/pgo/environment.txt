@@ -1,0 +1,107 @@
+Mon Dec 28 04:43:51 UTC 2026
+ProductName:		macOS
+ProductVersion:		26.5.1
+BuildVersion:		25F80
+machdep.cpu.brand_string: Apple M5
+hw.memsize: 25769803776
+hw.ncpu: 10
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23068771)	86%; charging; 0:46 remaining present: true
+ lowpowermode         0
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Applications/Xcode-26.6.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+blood 0.0.25 (store vintage #e480e909)
+blood build --release --opt 3 --symbols -o bwaldump
+aad62755f6cc62e95f98473e78d391b8cf26d0ca24d89d6e9a70ed17955d87e5  bwaldump
+344432209f08333e71cc863e5929d3d3195b6e5812b7c632e8d89fbf124c3727  ./.deps/bwaldump-buffered
+rustc 1.101.0 (4fe83d837 2026-12-22) (Homebrew)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-apple-darwin
+release: 1.101.0
+LLVM version: 23.1.8
+RUSTFLAGS="-C target-cpu=native" cargo build --locked --release (fat LTO, codegen-units=1)
+433310492d2f8a9487ace26190fcafd5a2ad936b708ec4499dd519f370c7f085  ./rust/target/release/rwaldump
+ab06119d3a6428ed9372328a32d82db9752590eb5e01bcfcebbb92c95a01d98e  rust/Cargo.lock
+PostgreSQL REL_18_6 git archive 724edf9bde9d356724ad384a2e196edc3c9f80f7
+CC=clang CFLAGS='-O3 -mcpu=native -flto=full -DNDEBUG' ./configure --without-icu --without-readline --without-zlib
+Training on ./fixtures/run.Qq9I8F (separate disposable cluster)
+PGO: -fprofile-instr-generate then -fprofile-instr-use
+CPPFLAGS = -isysroot $(PG_SYSROOT)  
+CC = clang
+CFLAGS = -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Werror=vla -Werror=unguarded-availability-new -Wendif-labels -Wmissing-format-attribute -Wcast-function-type -Wformat-security -Wmissing-variable-declarations -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-unused-command-line-argument -Wno-compound-token-split-by-macro -Wno-format-truncation -Wno-cast-function-type-strict -O3 -mcpu=native -flto=full -DNDEBUG
+LDFLAGS = $(LDFLAGS_INTERNAL) -isysroot $(PG_SYSROOT)   -Wl,-dead_strip_dylibs
+#define USE_ARMV8_CRC32C 1
+"-target-cpu" "apple-m4"
+Instrumentation level: Front-end
+Total functions: 224
+Maximum function count: 817659
+Maximum internal block count: 2638438
+Total number of blocks: 1865
+Total count: 16747105
+pg_waldump (PostgreSQL) 18.6
+1ccebd765e85b071a30354a992a01e2223eff6009e145f9357f68ebfcfd1f788  ./.deps/tuned/pg-native
+21 ARM CRC32C instructions
+pg_waldump (PostgreSQL) 18.6
+7cb36a74b49a8e0ec1092ba932450a2f5d6a5fa43979f86e8087030d4a466167  ./.deps/tuned/pg-pgo
+28 ARM CRC32C instructions
+Blood BLOOD_CPU=apple-m4 --release --opt 3 --lto full --symbols; --pgo generate then use
+Rust -C target-cpu=native; -C profile-generate then profile-use; vp-counters-per-site=32 during training
+Training on ./fixtures/run.Qq9I8F
+ok: built bwaldump.main -> ./.deps/tuned/blood-native
+ok: built bwaldump.main -> ./.deps/tuned/training.xCDsyJ/blood-gen
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 407
+Maximum function count: 1307904
+Maximum internal block count: 12050432
+Total number of blocks: 4116
+Total count: 23546544
+warning: pgo: 0 stale fn(s) [llvm discard bound: up to 0 count], 215 live fn(s) unprofiled across 24/36 unit(s) (coverage: provenance unknown)
+  re-collect with --pgo=generate, merge with the compiler's matching llvm-profdata (e.g. `xcrun llvm-profdata` for Apple clang on macOS), and pass --pgo=use
+ok: built bwaldump.main -> ./.deps/tuned/blood-pgo
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crc32c v0.6.9
+   Compiling rwaldump v0.1.0 (./rust)
+    Finished `release` profile [optimized] target(s) in 2.31s
+Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0
+Total functions: 37
+Maximum function count: 529366
+Maximum internal block count: 12050432
+Total number of blocks: 611
+Total count: 15800121
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crc32c v0.6.9
+   Compiling rwaldump v0.1.0 (./rust)
+    Finished `release` profile [optimized] target(s) in 1.76s
+a19e683a4f2c93589f21485f7d62fca06c0d799cff3f02bccad4533648cb7e71  ./.deps/tuned/blood-native
+0 ARM CRC32C instructions
+cc5f08581d024bed7ea477156ea620f233c454ee993da1fa2f6ff2e7f9d828a8  ./.deps/tuned/blood-pgo
+0 ARM CRC32C instructions
+3bcd560e98a3cc1df26abdfc11fd64324d7ed1792b0f21b12a608763bc19968c  ./.deps/tuned/rust-pgo
+108 ARM CRC32C instructions
+hyperfine 2.0.0
+perl v5.34.1
+fixtures/bench.5LrCih
+postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)
+000000010000000000000002
+000000010000000000000041
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ lowpowermode         0
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=23068771)	88%; charging; 0:40 remaining present: true
+ lowpowermode         0

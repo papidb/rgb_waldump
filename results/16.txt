@@ -1,0 +1,15 @@
+Benchmark 1: bwaldump (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     18.0 ms  ±     0.3 ms      17.6 ms  …    18.5 ms
+  Memory        21.4 MiB ±     0.0 MiB     21.3 MiB …    21.4 MiB
+ 
+Benchmark 2: pg_waldump + normalize (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     42.4 ms  ±     0.4 ms      41.9 ms  …    43.1 ms          +135.5%  (2.4x slower)
+  Memory         4.7 MiB ±     0.0 MiB      4.6 MiB …     4.7 MiB          -78.2%  (4.6x less)
+ 
+Benchmark 3: pg_waldump raw (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     24.2 ms  ±     0.8 ms      23.0 ms  …    25.7 ms           +34.2%  (1.3x slower)
+  Memory         1.8 MiB ±     0.0 MiB      1.8 MiB …     1.8 MiB          -91.4%  (11.6x less)
+ 
